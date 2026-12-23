@@ -1,8 +1,39 @@
 # 칭화대학 한국교우회 홈페이지
 
-현재 단계: 디자인 가이드 정의
+현재 단계: 홈 화면 시험판. Astro + TypeScript + 일반 CSS로 만듭니다.
 
-- 디자인 가이드와 로고: [resources](resources/README.md)
 - 사이트맵: [docs/sitemap.md](docs/sitemap.md)
+- 디자인 가이드와 로고: [resources](resources/README.md)
 - AI 검색 노출(GEO) 방침: [docs/geo.md](docs/geo.md)
 - 제작 기술: [docs/tech.md](docs/tech.md)
+
+## 실행
+
+Node.js 22.23.4 이상이 필요합니다. **OneDrive 밖의 폴더에 저장소를 복제해서 실행하세요.** OneDrive 안에서는 수만 개의 파일이 함께 동기화되어 설치가 매우 느립니다.
+
+```
+npm install
+npm run dev
+```
+
+`npm run build`는 코드를 검사하고 `dist/`에 배포용 파일을 만듭니다. 하위 주소에 올릴 때는 `SITE_URL`과 `BASE_PATH` 환경 변수를 지정합니다.
+
+## 내용 고치기
+
+- 모교소식: `src/data/feed.json`. 수집 에이전트의 JSON과 필드가 같으며, 지금은 원문을 확인한 5건만 있습니다.
+- 홈 화면 문구: `src/pages/index.astro`
+
+## Claude Code 플러그인
+
+`.claude/settings.json`에 이 프로젝트용으로 지정했습니다.
+
+| 플러그인 | 용도 |
+|---|---|
+| [Unslop](https://github.com/heydamir/unslop) (Damir Sokolovsky, CC BY 4.0) | 화면의 AI 티를 점검하고 고침. `/unslop` |
+| [Modern Web Guidance](https://github.com/googlechrome/modern-web-guidance) (Google Chrome) | 최신 웹 표준 지침 조회 |
+
+## 정식 공개 전에 할 일
+
+- 칭화대 로고 사용 허가 확인
+- `src/layouts/Base.astro`의 `noindex` 삭제
+- 대표 연락처, 가입 방법, 행사 일정 채우기

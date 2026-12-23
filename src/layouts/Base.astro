@@ -1,0 +1,57 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '@fontsource/noto-serif-kr/600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import icon from '../../resources/logo/tsinghua-emblem-purple.png';
+import { getImage } from 'astro:assets';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const favicon = await getImage({ src: icon, width: 96, height: 96, format: 'png' });
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: '칭화대학 한국교우회',
+  alternateName: ['韩国清华校友会', 'Tsinghua University Alumni Association in Korea', 'THUAAKR'],
+  foundingDate: '1999',
+  sameAs: ['https://www.tsinghua.org.cn/info/4108/42253.htm'],
+};
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- 시험판이 검색에 나오지 않게 합니다. 정식 공개 때 지웁니다. -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#660874" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="ko_KR" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(org)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p><strong>칭화대학 한국교우회</strong><br /><span lang="zh-Hans">韩国清华校友会</span><br />Tsinghua University Alumni Association in Korea</p>
+        <p class="small">검토용 시험판입니다. 칭화대학 로고의 사용 허가는 확인 중입니다.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; padding: 0.75rem 1rem; background: var(--paper); }
+  .skip:focus { top: 1rem; }
+  footer { padding: var(--space-4) 0; color: #fff; background: var(--purple-dark); }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3); }
+</style>

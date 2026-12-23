@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "heydamir": {
+      "source": { "source": "github", "repo": "heydamir/unslop" }
+    },
+    "googlechrome": {
+      "source": { "source": "github", "repo": "googlechrome/modern-web-guidance" }
+    }
+  },
+  "enabledPlugins": {
+    "unslop@heydamir": true,
+    "modern-web-guidance@googlechrome": true
+  }
+}

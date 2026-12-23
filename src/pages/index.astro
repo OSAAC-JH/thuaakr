@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import emblem from '../../resources/logo/tsinghua-emblem-white.png';
+import { feed, sectionOf } from '../data/feed';
+
+const dot = (date: string) => date.replaceAll('-', '.');
+
+const pastEvents = [
+  {
+    date: '2022-08-03',
+    title: '제5회 칭화포럼',
+    note: '한중 수교 30주년을 맞아 미래 협력의 과제를 논의했습니다. 서울에서 교우와 전문가 약 100명이 참석했습니다.',
+    url: 'https://www.tsinghua.org.cn/info/1013/37499.htm',
+  },
+  {
+    date: '2019-12-07',
+    title: '2019년 한국교우회 연례 모임',
+    note: '칭화교우총회 방문단이 서울을 찾아 한국 교우 30여 명과 만났습니다.',
+    url: 'https://www.tsinghua.org.cn/info/1013/23879.htm',
+  },
+];
+
+const shortcuts = [
+  ['학사일정', 'https://www.tsinghua.edu.cn/zjqh/syxx/qhxl.htm'],
+  ['캠퍼스 방문', 'https://www.tsinghua.edu.cn/fk.htm'],
+  ['교내 셔틀', 'https://www.tsinghua.edu.cn/zjqh/syxx/xyjt.htm'],
+  ['캠퍼스 지도', 'https://www.tsinghua.edu.cn/zjqh/xyfg/xydt.htm'],
+];
+---
+<Base
+  title="칭화대학 한국교우회"
+  description="칭화대학 한국교우회(韩国清华校友会, THUAAKR) 홈페이지. 교우회 소식과 행사, 칭화포럼, 모교소식을 전합니다."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>한국에서 이어지는<br />칭화의 인연</h1>
+        <p>칭화대학 한국교우회는 1999년 베이징의 한국인 유학생들이 시작한 동문 모임입니다. 2022년 칭화교우총회에 정식 등록했습니다.</p>
+        <p class="actions">
+          <a class="primary" href="#join">가입 안내</a>
+          <a href="#events">교우회 행사</a>
+        </p>
+      </div>
+      <Image src={emblem} alt="칭화대학 교표" width={400} height={400} densities={[1, 2]} loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section id="events" class="wrap split">
+    <div>
+      <h2>행사</h2>
+      <p>칭화포럼은 한국교우회가 2016년에 시작한 대표 행사입니다. 정치, 경제, 학계 전문가와 교우가 모여 한국과 중국의 현안을 이야기합니다.</p>
+    </div>
+    <div>
+      <h3>예정 행사</h3>
+      <p class="empty muted">다음 행사 일정이 정해지면 여기에 알려드립니다.</p>
+      <h3>지난 행사</h3>
+      <ul class="rows">
+        {pastEvents.map((e) => (
+          <li>
+            <time datetime={e.date}>{dot(e.date)}</time>
+            <div>
+              <a href={e.url} target="_blank" rel="noopener">{e.title}<span class="sr-only"> (중국어 원문, 새 창)</span></a>
+              <p class="muted">{e.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="news" class="wrap split">
+    <h2>교우회 소식</h2>
+    <ul class="rows">
+      <li>
+        <time datetime="2026-12-23">2026.12.23</time>
+        <div>
+          <strong>홈페이지 시험판을 준비하고 있습니다</strong>
+          <p class="muted">화면과 메뉴를 검토하는 단계입니다. 공지사항은 정식 공개 때부터 올립니다.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="tsinghua" class="tint">
+    <div class="wrap">
+      <div class="head">
+        <h2>모교소식</h2>
+        <ul class="shortcuts" aria-label="칭화대학 바로가기">
+          {shortcuts.map(([label, url]) => (
+            <li><a href={url} target="_blank" rel="noopener">{label}<span class="sr-only"> (새 창)</span></a></li>
+          ))}
+        </ul>
+      </div>
+      <ul class="feed">
+        {feed.slice(0, 5).map((item) => (
+          <li>
+            <p class="meta small muted"><span>{sectionOf(item.category)}</span><time datetime={item.date}>{dot(item.date)}</time></p>
+            <div>
+              <h3><a href={item.url} target="_blank" rel="noopener">{item.title_ko}<span class="sr-only"> (중국어 원문, 새 창)</span></a></h3>
+              <p class="zh" lang="zh-Hans">{item.title_zh}</p>
+              <p>{item.summary_ko}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted">한국어 제목과 요약은 교우회가 정리한 것입니다. 정확한 내용은 원문을 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <section id="guide" class="wrap split">
+    <div>
+      <h2>칭화대 가이드</h2>
+      <p>한국인 지원자와 졸업생이 자주 찾는 내용을 교우회가 직접 정리합니다. 준비되는 동안 학교의 공식 안내를 연결합니다.</p>
+    </div>
+    <div class="guides">
+      <div>
+        <h3>한국인 유학 가이드</h3>
+        <ul>
+          <li><a href="https://international.join-tsinghua.edu.cn" target="_blank" rel="noopener">국제학생 학부 지원<span class="sr-only"> (새 창)</span></a></li>
+          <li><a href="https://yz.tsinghua.edu.cn/en/" target="_blank" rel="noopener">국제학생 대학원 지원<span class="sr-only"> (새 창)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>졸업생 실무 안내</h3>
+        <ul>
+          <li><a href="https://www.tsinghua.org.cn/info/3251/38689.htm" target="_blank" rel="noopener">전자 동문카드 발급<span class="sr-only"> (중국어, 새 창)</span></a></li>
+          <li><a href="https://www.tsinghua.org.cn/info/3251/24100.htm" target="_blank" rel="noopener">동문 이메일 이용<span class="sr-only"> (중국어, 새 창)</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap split">
+    <div>
+      <h2>교우회 소개</h2>
+      <p>한국의 칭화 교우를 잇고, 모교와 소통하며, 한국과 중국의 교류에 힘을 보탭니다. 비영리 단체이며 정치와 종교에 중립을 지킵니다.</p>
+    </div>
+    <dl class="rows">
+      <div><dt>1999년</dt><dd>베이징의 한국인 유학생들이 자발적으로 모임을 시작</dd></div>
+      <div><dt>2016년</dt><dd>한국에서 칭화포럼 시작</dd></div>
+      <div><dt>2022년</dt><dd>칭화교우총회에 정식 등록</dd></div>
+    </dl>
+  </section>
+
+  <section id="join" class="wrap split last">
+    <h2>참여</h2>
+    <div>
+      <p>칭화대학에서 공부한 분이라면 함께할 수 있습니다. 가입 방법과 대표 연락처는 준비 중입니다.</p>
+      <p><a href="https://www.tsinghua.org.cn/info/4108/42253.htm" target="_blank" rel="noopener">칭화교우총회의 한국교우회 소개 보기<span class="sr-only"> (중국어, 새 창)</span></a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section { padding-block: var(--space-5); }
+  .hero { color: #fff; background: var(--purple); }
+  .hero .wrap { display: grid; gap: var(--space-4); align-items: center; }
+  .hero h1 { font-size: var(--text-display); margin-bottom: var(--space-3); }
+  .hero p { max-width: 34rem; font-size: 1.125rem; }
+  .hero img { width: clamp(11rem, 32vw, 25rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: var(--space-4); }
+  .actions a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem; font-size: 1rem; font-weight: 600; color: #fff; text-decoration: none; border: 1px solid #fff; border-radius: var(--radius); }
+  .actions a:hover { background: var(--purple-dark); }
+  .actions .primary { color: var(--purple); background: #fff; }
+  .actions .primary:hover { background: var(--purple-line); }
+  .hero :focus-visible { outline-color: #fff; }
+
+  .split { display: grid; gap: var(--space-3); }
+  .split + .split { border-top: 1px solid var(--line); }
+  h2 + p { margin-top: var(--space-2); max-width: var(--width-text); }
+  .empty { margin: 0.5rem 0 var(--space-4); }
+
+  .rows > * { display: grid; gap: 0.25rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+  .rows > :last-child { border-bottom: 1px solid var(--line); }
+  h3 + .rows { margin-top: 0.75rem; }
+  .rows time, .rows dt { color: var(--purple); font-weight: 600; }
+  .rows a, .rows strong { font-weight: 600; font-size: var(--text-h3); }
+
+  /* 제목 링크의 누르는 영역을 줄 전체로 넓힙니다. */
+  .rows li, .feed li { position: relative; }
+  .rows li a::after, .feed h3 a::after { content: ''; position: absolute; inset: 0; }
+
+  .tint { background: var(--purple-tint); }
+  .tint + .split { border-top: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem var(--space-4); margin-bottom: var(--space-3); }
+  .shortcuts { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .shortcuts a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .feed { border-top: 2px solid var(--purple); margin-bottom: var(--space-3); }
+  .feed li { display: grid; gap: 0.5rem 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .feed h3 a { color: var(--ink); text-decoration: none; }
+  .feed h3 a:hover { color: var(--purple); text-decoration: underline; }
+  .meta { display: flex; gap: 1rem; }
+  .meta span { color: var(--purple); font-weight: 600; }
+  .zh { color: var(--ink-muted); font-size: 0.9375rem; margin-bottom: 0.5rem; }
+
+  .guides { display: grid; gap: var(--space-3); }
+  .guides a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  #join a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  #join p + p { margin-top: var(--space-2); }
+
+  @media (width >= 48rem) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) auto; min-height: min(38rem, 100svh - 5rem); padding-block: 0; }
+    .rows > * { grid-template-columns: 7rem minmax(0, 1fr); }
+    .feed li { grid-template-columns: 7rem minmax(0, 1fr); }
+    .meta { flex-direction: column; gap: 0.125rem; }
+    .guides { grid-template-columns: 1fr 1fr; }
+  }
+  @media (width >= 64rem) {
+    section { padding-block: var(--space-6); }
+    .hero { padding-block: var(--space-4); }
+    .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-5); }
+    .feed li, .rows > * { grid-template-columns: 9rem minmax(0, 1fr); }
+  }
+</style>
