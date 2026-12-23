@@ -1,0 +1,40 @@
+/* 칭화대학 한국교우회 디자인 토큰. 값의 근거는 resources/README.md 참고 */
+:root {
+  /* 공식: 칭화대학 장정 부속서 3의 표준 보라 (PANTONE 259C) */
+  --purple: #660874;
+
+  /* 파생: 표준 보라에서 웹용으로 만든 단계 */
+  --purple-dark: #3d0547;
+  --purple-line: #e9d5ec;
+  --purple-tint: #f8f3f9;
+
+  /* 보조: 공식 VI 매뉴얼 웹 예시의 그라데이션에서 추출 */
+  --magenta: #d12080;
+
+  /* 중립 */
+  --ink: #1f1a22;
+  --ink-muted: #5f5864;
+  --line: #ddd7e0;
+  --paper: #ffffff;
+
+  --font-heading: "Noto Serif KR", "Noto Serif SC", "Batang", serif;
+  --font-body: "Pretendard", "Noto Sans KR", "Noto Sans SC", "Malgun Gothic", sans-serif;
+
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --text-h1: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-h2: 1.5rem;
+  --text-h3: 1.1875rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+
+  --radius: 4px;
+  --width-page: 72rem;
+  --width-text: 42rem;
+}
