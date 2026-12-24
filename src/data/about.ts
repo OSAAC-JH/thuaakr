@@ -35,8 +35,17 @@ export const secretariat = [
 ];
 
 export const contact = {
-  email: '',
+  email: 'admin@thuaakr.org',
+  /** 메일을 받을 수 있게 되면 true로 바꿉니다. 그 전에는 링크 없이 '(생성 중)'을 붙입니다. */
+  emailReady: false,
   address: '',
+};
+
+/** 참여 페이지의 가입 안내. 비어 있으면 '준비 중'으로 나옵니다. */
+export const membership = {
+  eligibility: '칭화대학 동문이라면 누구나 가입하실 수 있습니다.',
+  process: '',
+  fee: '',
 };
 
 /** 최신 항목을 맨 위에 적습니다. */

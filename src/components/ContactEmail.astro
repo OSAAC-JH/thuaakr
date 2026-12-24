@@ -1,0 +1,4 @@
+---
+import { contact } from '../data/about';
+---
+{!contact.email ? <span class="muted">준비 중</span> : contact.emailReady ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span>{contact.email} (생성 중)</span>}

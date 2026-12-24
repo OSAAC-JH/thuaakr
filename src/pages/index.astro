@@ -1,9 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import ContactEmail from '../components/ContactEmail.astro';
 import FeedList from '../components/FeedList.astro';
 import Shortcuts from '../components/Shortcuts.astro';
 import emblem from '../../resources/logo/tsinghua-emblem-white.png';
+import { membership } from '../data/about';
 import { dot, past, upcoming } from '../data/events';
 import { highlights } from '../data/feed';
 import { guides } from '../data/guide';
@@ -21,7 +23,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <h1>한국에서 이어지는<br />칭화의 인연</h1>
         <p>칭화대학 한국교우회는 1999년 베이징 한국인 유학생 모임으로 출발해 2022년 칭화교우총회에 정식 등록된 동문 단체입니다.</p>
         <p class="actions">
-          <a class="primary" href="#join">가입 안내</a>
+          <a class="primary" href={`${home}join/`}>가입 안내</a>
           <a href={`${home}events/`}>교우회 행사</a>
         </p>
       </div>
@@ -123,8 +125,9 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <section id="join" class="wrap split last">
     <h2>참여</h2>
     <div>
-      <p>칭화대학 동문이라면 누구나 가입하실 수 있습니다. 가입 방법과 대표 연락처는 준비 중입니다.</p>
-      <p><a href="https://www.tsinghua.org.cn/info/4108/42253.htm" target="_blank" rel="noopener">칭화교우총회 한국교우회 소개<span class="sr-only"> (중국어, 새 창)</span></a></p>
+      <p>{membership.eligibility}</p>
+      <p>문의: <ContactEmail /></p>
+      <p class="more"><a href={`${home}join/`}>가입 안내와 문의처 보기</a></p>
     </div>
   </section>
 </Base>
@@ -164,7 +167,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .guides { display: grid; gap: var(--space-3); }
   .guides a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .more { margin-top: var(--space-1); }
-  .more a, #join a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .more a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   #join p + p { margin-top: var(--space-2); }
 
   @media (width >= 48rem) {
