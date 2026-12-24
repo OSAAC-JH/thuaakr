@@ -2,6 +2,10 @@
 
 현재 단계: 홈 화면 시험판. Astro + TypeScript + 일반 CSS로 만듭니다.
 
+시험판: https://osaac-jh.github.io/thuaakr/ (`main`에 올리면 자동으로 갱신)
+
+이 저장소는 공개되어 있습니다. 교우 명단, 연락처, 비밀번호, API 키는 올리지 마세요.
+
 - 사이트맵: [docs/sitemap.md](docs/sitemap.md)
 - 디자인 가이드와 로고: [resources](resources/README.md)
 - AI 검색 노출(GEO) 방침: [docs/geo.md](docs/geo.md)
