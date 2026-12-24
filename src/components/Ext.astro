@@ -1,0 +1,6 @@
+---
+/** 새 창으로 여는 외부 링크. lang에는 원문이 한국어가 아닐 때 언어를 적습니다. */
+interface Props { href: string; lang?: string }
+const { href, lang } = Astro.props;
+---
+<a href={href} target="_blank" rel="noopener"><slot /><span class="sr-only"> ({lang && `${lang}, `}새 창)</span></a>

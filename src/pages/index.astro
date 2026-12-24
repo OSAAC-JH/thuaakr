@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import emblem from '../../resources/logo/tsinghua-emblem-white.png';
 import { dot, past, upcoming } from '../data/events';
 import { feed, sectionOf } from '../data/feed';
+import { guides } from '../data/guide';
 
 const shortcuts = [
   ['학사일정', 'https://www.tsinghua.edu.cn/zjqh/syxx/qhxl.htm'],
@@ -100,24 +101,16 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <section id="guide" class="wrap split">
     <div>
       <h2>칭화대 가이드</h2>
-      <p>입학 지원자와 졸업생에게 필요한 학교 공식 안내를 모았습니다.</p>
+      <p>칭화대학 지원과 졸업 후 필요한 절차를 학교 공식 자료를 바탕으로 정리했습니다.</p>
     </div>
-    <div class="guides">
-      <div>
-        <h3>한국인 유학 가이드</h3>
-        <ul>
-          <li><a href="https://international.join-tsinghua.edu.cn" target="_blank" rel="noopener">국제학생 학부 지원<span class="sr-only"> (새 창)</span></a></li>
-          <li><a href="https://yz.tsinghua.edu.cn/en/" target="_blank" rel="noopener">국제학생 대학원 지원<span class="sr-only"> (새 창)</span></a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>졸업생 실무 안내</h3>
-        <ul>
-          <li><a href="https://www.tsinghua.org.cn/info/3251/38689.htm" target="_blank" rel="noopener">전자 동문카드 발급<span class="sr-only"> (중국어, 새 창)</span></a></li>
-          <li><a href="https://www.tsinghua.org.cn/info/3251/24100.htm" target="_blank" rel="noopener">동문 이메일 이용<span class="sr-only"> (중국어, 새 창)</span></a></li>
-        </ul>
-      </div>
-    </div>
+    <ul class="guides">
+      {guides.map((g) => (
+        <li>
+          <h3><a href={`${home}guide/${g.path}`}>{g.title}</a></h3>
+          <p class="muted">{g.summary}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section id="about" class="wrap split">

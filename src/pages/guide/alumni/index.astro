@@ -1,0 +1,114 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Ext from '../../../components/Ext.astro';
+import GuideBody from '../../../components/GuideBody.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+
+const guide = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}guide/`;
+const sections = [
+  ['certificate', '성적표·증명서 발급'],
+  ['lost', '졸업·학위증서 분실'],
+  ['card', '전자 동문카드'],
+  ['email', '동문 이메일'],
+];
+---
+<Base
+  title="졸업생 실무 안내: 칭화대 증명서 발급, 동문카드 | 칭화대학 한국교우회"
+  description="칭화대 성적표와 졸업·학위 증명서는 한국에서 온라인으로 신청해 국제우편으로 받을 수 있습니다. 증서 분실, 전자 동문카드, 동문 이메일도 안내합니다."
+>
+  <PageIntro title="졸업생 실무 안내" parent={{ label: '칭화대 가이드', href: guide }}>칭화대 성적표와 졸업·학위 증명서는 한국에서도 온라인으로 신청해 국제우편(DHL)으로 받을 수 있습니다. 전자 동문카드와 동문 이메일은 위챗 미니프로그램 ‘<span lang="zh-Hans">清华人</span>’에서 신청합니다.</PageIntro>
+
+  <GuideBody label="졸업생 실무 안내" sections={sections}>
+    <section id="certificate">
+      <h2>성적표·증명서 발급</h2>
+      <p>칭화대학 등록센터(<span lang="zh-Hans">注册中心</span>)에서 학부와 대학원 졸업생의 성적표, 졸업·학위증서 사본과 번역본(<span lang="zh-Hans">证书制作件</span>)을 중국어와 영어로 발급합니다.</p>
+
+      <h3>온라인 신청</h3>
+      <ol class="list">
+        <li>등록센터 신청 시스템에 로그인해 필요한 서류 선택. 성적표는 전자본과 종이본 중 선택 가능</li>
+        <li>위챗페이, 알리페이 또는 은행카드로 결제. 해외 발급 카드 사용 가능</li>
+        <li>방문 수령 또는 우편 수령. 한국에서는 DHL 이용</li>
+      </ol>
+      <p>1999년 이전 입학자는 ‘<span lang="zh-Hans">学生信息不存在</span>’(학생 정보 없음)라는 안내가 나올 수 있습니다. 이때는 이름, 학번, 학과, 입학 연월, 졸업 연월, 여권번호를 적어 등록센터에 이메일로 신청합니다.</p>
+
+      <h3>방문 신청</h3>
+      <p>본인은 여권 등 신분증 원본을 가지고 방문합니다. 대리인은 본인의 신분증 원본과 신청자의 신분증 사본이 필요합니다. 증서 사본은 온라인으로 먼저 신청해야 합니다.</p>
+
+      <h3>수수료와 문의</h3>
+      <dl class="rows">
+        <div><dt>성적표</dt><dd><p>1부 10위안. 중국어본과 영어본 별도 계산</p><p class="muted">1999년 이전 학부 졸업자, 1998년 이전 대학원 입학자, 미술대학은 요금이 다름</p></dd></div>
+        <div><dt>증서 사본</dt><dd>번역료 증서당 20위안, 발급료 1부 4위안</dd></div>
+        <div><dt>등록센터</dt><dd><p>칭화대학 쯔징(<span lang="zh-Hans">紫荆</span>) C동 201호</p><p>평일 08:00~12:00, 13:00~17:00 (베이징 시간)</p><p><a href="mailto:zczx@tsinghua.edu.cn">zczx@tsinghua.edu.cn</a></p><p><a href="tel:+861062773044">+86-10-6277-3044</a></p></dd></div>
+      </dl>
+      <p class="source">
+        <Ext href="https://gradservice.tsinghua.edu.cn/#/studentlogin-en" lang="영어">온라인 신청</Ext>
+        <Ext href="https://www.tsinghua.edu.cn/jwc/info/1071/1225.htm" lang="중국어·영어">발급 안내 (2022.11.08)</Ext>
+      </p>
+    </section>
+
+    <section id="lost">
+      <h2>졸업·학위증서 분실</h2>
+      <p>졸업증서와 학위증서는 다시 발급되지 않습니다. 대신 졸업증명서(<span lang="zh-Hans">毕业证明书</span>)와 학위증명서(<span lang="zh-Hans">学位证明书</span>)를 받을 수 있습니다. 졸업증명서는 원본 증서와 효력이 같습니다.</p>
+      <dl class="rows">
+        <div>
+          <dt>학부</dt>
+          <dd>
+            <p>신청서, 신분증 사본, 2치(<span lang="zh-Hans">2寸</span>) 증명사진 1장 제출. 수수료 100위안</p>
+            <p>졸업증서와 학위증서를 모두 잃어버리면 증명서 한 부로 함께 발급합니다. 1982년 이후 졸업자는 보통 당일 발급됩니다.</p>
+            <p>교무처, 리자오지(<span lang="zh-Hans">李兆基</span>) 과학기술관 B329-1</p>
+            <p><a href="tel:+861062785581">+86-10-6278-5581</a></p>
+          </dd>
+        </div>
+        <div>
+          <dt>대학원 졸업증서</dt>
+          <dd>
+            <p>분실 경위를 적은 신청서에 졸업 학과의 확인과 직인을 받고, 2치 사진 2장과 사진 파일을 함께 제출. 직장이 있으면 직장의 동의 필요</p>
+            <p>대학원 학적 담당 부서, 리자오지 과학기술관 B221-2</p>
+            <p><a href="tel:+861062782090">+86-10-6278-2090</a></p>
+          </dd>
+        </div>
+        <div>
+          <dt>대학원 학위증서</dt>
+          <dd>
+            <p>신청서, 신분증, 직장 동의서를 준비하고 학위를 받은 학과의 확인과 직인을 받아 제출. 학위증서 사본이 있으면 지참</p>
+            <p>학위판공실, 리자오지 과학기술관 B226</p>
+          </dd>
+        </div>
+      </dl>
+      <p>세 가지 모두 위임장을 써서 대리인에게 맡길 수 있습니다. 외국인 졸업생의 준비 서류는 원문에 따로 나와 있지 않으므로, 방문 전에 담당 부서에 확인하시기 바랍니다.</p>
+      <p class="source">
+        <Ext href="https://www.tsinghua.edu.cn/jwc/info/1071/1198.htm" lang="중국어">학부 (2024.12.06)</Ext>
+        <Ext href="https://www.tsinghua.edu.cn/yjsy/info/1092/1860.htm" lang="중국어">대학원 졸업증서 (2020.11.23)</Ext>
+        <Ext href="https://www.tsinghua.edu.cn/yjsy/info/1092/1892.htm" lang="중국어">대학원 학위증서 (2025.09.05)</Ext>
+      </p>
+    </section>
+
+    <section id="card">
+      <h2>전자 동문카드</h2>
+      <p>칭화교우총회에서 발급하는 모바일 신분 확인 카드입니다. 칭화대에서 학위과정을 이수한 교우와 박사후연구원 출신 교우가 신청할 수 있습니다.</p>
+      <dl class="rows">
+        <div><dt>용도</dt><dd>학교 출입, 교내 도서관 열람, 칭화대학 예술박물관 입장료 할인, 개교기념 기간 교내 셔틀 무료 이용, 동문 행사 신분 확인</dd></div>
+        <div><dt>신청</dt><dd><p>위챗 미니프로그램 ‘<span lang="zh-Hans">清华人</span>’에서 신청</p><p>자동으로 처리되지 않으면 직원이 심사하며, 방학이 아닌 기간에는 보통 5영업일이 걸립니다.</p></dd></div>
+        <div><dt>유효기간</dt><dd>1년. 만료되면 다시 활성화해야 사용 가능</dd></div>
+        <div><dt>주의 사항</dt><dd><p>본인만 사용할 수 있으며 신분증을 함께 확인하기도 합니다.</p><p>가족이나 지인과 함께 들어가려면 미니프로그램의 ‘<span lang="zh-Hans">校友卡</span>’ 화면에서 출입 규정을 확인하시기 바랍니다.</p><p>위챗 계정을 바꾸면 온라인으로 다시 신청할 수 없고, 신분증을 가지고 칭화교우총회를 방문해야 합니다.</p></dd></div>
+        <div><dt>문의</dt><dd><p><a href="mailto:xyk@tsinghua.org.cn">xyk@tsinghua.org.cn</a></p><p><a href="tel:+861062773873">+86-10-6277-3873</a></p></dd></div>
+      </dl>
+      <p class="source"><Ext href="https://www.tsinghua.org.cn/info/3251/38689.htm" lang="중국어">전자 동문카드 이용 안내 (2023.04.03)</Ext></p>
+    </section>
+
+    <section id="email">
+      <h2>동문 이메일</h2>
+      <p>칭화교우총회에서 교우에게 무료로 제공하는 이메일입니다.</p>
+      <ol class="list">
+        <li>위챗 미니프로그램 ‘<span lang="zh-Hans">清华人</span>’에서 동문 인증</li>
+        <li>‘<span lang="zh-Hans">校友服务</span>’의 ‘<span lang="zh-Hans">校友邮箱</span>’에서 새 계정 만들기 또는 기존 계정 연결. 비밀번호 재설정도 같은 화면에서 가능</li>
+        <li>동문 이메일 홈페이지에서 로그인</li>
+      </ol>
+      <p>졸업을 앞둔 재학생은 졸업 절차를 마치기 전에 학생 이메일의 메일을 옮겨야 합니다. 절차가 끝나면 학생 이메일에 접속할 수 없고, 미리 설정한 자동 전달만 6개월 동안 유지됩니다.</p>
+      <p class="source">
+        <Ext href="https://mail.tsinghua.org.cn" lang="중국어">동문 이메일 로그인</Ext>
+        <Ext href="https://www.tsinghua.org.cn/info/3251/24100.htm" lang="중국어">동문 이메일 이용 안내 (2026.01.01)</Ext>
+      </p>
+    </section>
+  </GuideBody>
+</Base>

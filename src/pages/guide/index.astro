@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { guides } from '../../data/guide';
+
+const base = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}guide/`;
+---
+<Base
+  title="칭화대 가이드 | 칭화대학 한국교우회"
+  description="한국인의 칭화대 학부·대학원 지원 방법과 졸업생의 성적표·증명서 발급, 전자 동문카드, 동문 이메일 이용 방법을 안내합니다."
+>
+  <PageIntro title="칭화대 가이드">칭화대학에 지원하려는 분과 졸업생에게 필요한 내용을 학교 공식 자료를 바탕으로 정리했습니다.</PageIntro>
+
+  <div class="wrap page">
+    <ul>
+      {guides.map((g) => (
+        <li>
+          <h2><a href={base + g.path}>{g.title}</a></h2>
+          <p>{g.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--space-4) var(--space-6); }
+  ul { max-width: 56rem; }
+  /* 제목 링크의 누르는 영역을 줄 전체로 넓힙니다. */
+  li { position: relative; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+  h2 { font-size: var(--text-h2); margin-bottom: 0.5rem; }
+  h2 a { text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  h2 a:hover { text-decoration: underline; }
+</style>

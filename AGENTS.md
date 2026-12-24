@@ -35,7 +35,7 @@
 
 - 공통 틀: `src/layouts/Base.astro`, `src/components/`
 - 페이지: `src/pages/`
-- 내용: `src/data/about.ts`(소개·임원·사무국·연혁), `src/data/events.ts`(행사), `src/data/feed.json`(모교소식)
+- 내용: `src/data/about.ts`(소개·임원·사무국·연혁), `src/data/events.ts`(행사), `src/data/guide.ts`(가이드 목록·확인 날짜), `src/data/feed.json`(모교소식)
 - 스타일: `src/styles/global.css`, `resources/tokens.css`
 - 배포: `.github/workflows/pages.yml`
 

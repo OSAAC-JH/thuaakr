@@ -1,0 +1,54 @@
+---
+/** 가이드 글의 공통 틀: 목차, 본문, 확인 날짜. sections의 id는 본문 section의 id와 같아야 합니다. */
+import { checked } from '../data/guide';
+import { dot } from '../data/events';
+interface Props { label: string; sections: string[][] }
+const { label, sections } = Astro.props;
+---
+<div class="wrap guide">
+  <nav aria-label={`${label} 목차`}>
+    <ul>
+      {sections.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}
+    </ul>
+  </nav>
+  <div>
+    <slot />
+    <p class="small muted checked"><time datetime={checked}>{dot(checked)}</time> 칭화대학 공식 자료를 확인해 교우회에서 작성했습니다. 내용이 바뀔 수 있으니 신청 전에 원문을 확인하시기 바랍니다.</p>
+  </div>
+</div>
+
+<style is:global>
+  .guide { padding-block: var(--space-4) var(--space-5); }
+  .guide nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .guide nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  .guide section { padding-block: var(--space-4); border-bottom: 1px solid var(--line); }
+  .guide h2 { font-size: var(--text-h2); margin-bottom: var(--space-2); }
+  .guide h3 { margin-block: var(--space-4) 0.75rem; }
+  .guide section > p { max-width: var(--width-text); }
+  .guide section > p + p, .guide dd p + p { margin-top: var(--space-1); }
+  .guide .rows { margin-block: var(--space-2); }
+  .guide :is(ul.list, ol.list) { max-width: var(--width-text); padding-left: 1.25rem; list-style: disc; }
+  .guide ol.list { list-style: decimal; }
+  .guide .list + p { margin-top: var(--space-2); }
+  .guide .list li + li { margin-top: 0.375rem; }
+  .guide .source { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: var(--space-2); font-size: var(--text-small); }
+  .guide .source a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .guide dd a { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; }
+  .guide dd p + p:has(> a) { margin-top: var(--space-2); }
+  .guide .checked { margin-top: var(--space-3); max-width: var(--width-text); }
+
+  .guide table { width: 100%; max-width: 48rem; margin-block: var(--space-2); border-collapse: collapse; text-align: left; }
+  .guide caption { margin-bottom: 0.75rem; font-size: var(--text-h3); font-weight: 600; text-align: left; }
+  .guide :is(th, td) { padding: 0.75rem 0.75rem 0.75rem 0; border-block: 1px solid var(--line); font-weight: 400; vertical-align: top; }
+  .guide thead th { color: var(--ink-muted); font-size: var(--text-small); }
+  .guide tbody th { white-space: nowrap; }
+  .guide .num { padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  @media (width >= 64rem) {
+    .guide { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-5) var(--space-6); }
+    .guide nav ul { position: sticky; top: 7rem; display: block; border-left: 1px solid var(--line); padding-left: 1.25rem; }
+    .guide section { padding-block: var(--space-5); }
+    .guide section:first-child { padding-top: 0; }
+  }
+</style>
