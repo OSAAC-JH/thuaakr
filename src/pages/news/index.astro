@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import NoticeList from '../../components/NoticeList.astro';
+import Ext from '../../components/Ext.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import { dot } from '../../data/events';
 import { notices } from '../../data/news';
 
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -15,7 +16,21 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <div class="wrap page">
     <section>
       <h2>공지사항</h2>
-      <NoticeList notices={notices} />
+      {notices.length > 0 ? (
+        <table>
+          <thead><tr><th scope="col">제목</th><th scope="col">작성일</th></tr></thead>
+          <tbody>
+            {notices.map((n) => (
+              <tr>
+                <td><button type="button" popovertarget={n.id} aria-haspopup="dialog">{n.title}</button></td>
+                <td><time datetime={n.date}>{dot(n.date)}</time></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p class="muted">등록된 공지사항이 없습니다.</p>
+      )}
     </section>
     <section>
       <h2>행사 일정</h2>
@@ -25,16 +40,70 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       </div>
     </section>
   </div>
+
+  {notices.map((n) => (
+    <article id={n.id} class="notice" popover role="dialog" aria-labelledby={`${n.id}-title`} tabindex="-1" autofocus>
+      <h2 id={`${n.id}-title`}>{n.title}</h2>
+      <p class="small muted">작성일 <time datetime={n.date}>{dot(n.date)}</time></p>
+      <div class="body">
+        {n.paragraphs.map((text) => <p>{text}</p>)}
+        {n.links?.map((l) => <p><Ext href={l.url}>{l.label}</Ext></p>)}
+      </div>
+      <button type="button" class="close" popovertarget={n.id} popovertargetaction="hide">닫기</button>
+    </article>
+  ))}
 </Base>
+
+<script>
+  // 열린 공지를 주소(/news/#id)에 남겨 공유할 수 있게 하고, 그 주소로 들어오면 바로 엽니다.
+  const items = [...document.querySelectorAll<HTMLElement>('.notice')];
+  const openFromHash = () => {
+    const target = items.find((n) => `#${n.id}` === location.hash);
+    if (target && !target.matches(':popover-open')) target.showPopover();
+  };
+  for (const n of items) {
+    n.addEventListener('toggle', (event) => {
+      const opened = (event as ToggleEvent).newState === 'open';
+      if (opened) history.replaceState(null, '', `#${n.id}`);
+      else if (location.hash === `#${n.id}`) history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+</script>
 
 <style>
   .page { padding-block: var(--space-3) var(--space-5); }
   section { padding-block: var(--space-4); }
   section + section { border-top: 1px solid var(--line); }
   h2 { font-size: var(--text-h2); margin-bottom: var(--space-2); }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  tr { border-bottom: 1px solid var(--line); }
+  thead tr { border-top: 2px solid var(--purple); }
+  th { padding-block: 0.75rem; color: var(--ink-muted); font-size: var(--text-small); font-weight: 400; }
+  td { padding: 0; }
+  :is(th, td):last-child { width: 1%; padding-left: 1rem; white-space: nowrap; }
+  td time { color: var(--ink-muted); font-size: var(--text-small); }
+  td button { width: 100%; min-height: 3.5rem; padding: 0.75rem 0; font: inherit; font-weight: 500; line-height: 1.5; color: var(--ink); text-align: left; word-break: inherit; background: none; border: 0; cursor: pointer; }
+  td button:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .notice { width: min(100% - 2.5rem, 42rem); max-height: calc(100dvh - 4rem); margin: auto; padding: var(--space-3); overflow: auto; overscroll-behavior: contain; color: var(--ink); background: var(--paper); border: 0; border-radius: var(--radius); }
+  /* 바깥을 눌러 닫을 때 뒤에 있는 링크가 함께 눌리지 않게 합니다. */
+  :global(body:has(.notice:popover-open)) { pointer-events: none; }
+  .notice:popover-open { pointer-events: auto; }
+  .notice:focus { outline: none; }
+  .notice::backdrop { background: rgb(31 26 34 / 0.6); }
+  .notice h2 { margin-bottom: 0.5rem; }
+  .body { margin-block: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .body p + p { margin-top: var(--space-2); }
+  .body :global(a) { display: inline-block; padding-block: 0.5rem; }
+  .close { min-height: 2.75rem; padding: 0 1.5rem; font: inherit; font-weight: 500; color: var(--purple); background: none; border: 1px solid var(--purple); border-radius: var(--radius); cursor: pointer; }
+  .close:hover { background: var(--purple-tint); }
+  @media (width >= 48rem) { .notice { padding: var(--space-4); } }
+
   .go { display: inline-flex; align-items: center; min-height: 2.75rem; }
   @media (width >= 64rem) {
     section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-5); padding-block: var(--space-5); }
-    h2 { margin: 0; }
+    section > h2 { margin: 0; }
   }
 </style>

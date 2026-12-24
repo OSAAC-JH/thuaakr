@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import NoticeList from '../components/NoticeList.astro';
 import emblem from '../../resources/logo/tsinghua-emblem-white.png';
 import { dot, past, upcoming } from '../data/events';
 import { feed, sectionOf } from '../data/feed';
@@ -74,7 +73,15 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <h2>교우회 소식</h2>
       <p class="more"><a href={`${home}news/`}>전체 공지사항 보기</a></p>
     </div>
-    <NoticeList notices={notices.slice(0, 3)} />
+    {notices.length > 0 ? (
+      <ul class="rows">
+        {notices.slice(0, 3).map((n) => (
+          <li><time datetime={n.date}>{dot(n.date)}</time><a href={`${home}news/#${n.id}`}>{n.title}</a></li>
+        ))}
+      </ul>
+    ) : (
+      <p class="muted">등록된 공지사항이 없습니다.</p>
+    )}
   </section>
 
   <section id="tsinghua" class="tint">
@@ -165,8 +172,8 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .rows strong { font-weight: 600; font-size: var(--text-h3); }
 
   /* 제목 링크의 누르는 영역을 줄 전체로 넓힙니다. */
-  .feed li { position: relative; }
-  .feed h3 a::after { content: ''; position: absolute; inset: 0; }
+  .feed li, #news li { position: relative; }
+  .feed h3 a::after, #news li a::after { content: ''; position: absolute; inset: 0; }
 
   .tint { background: var(--purple-tint); }
   .tint + .split { border-top: 0; }
