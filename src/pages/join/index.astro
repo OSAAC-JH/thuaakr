@@ -6,11 +6,11 @@ import PageIntro from '../../components/PageIntro.astro';
 import { membership } from '../../data/about';
 
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const items: [string, string | string[][]][] = [
+const items: [string, string | (string | string[])[]][] = [
   ['가입 자격', membership.eligibility],
   ['회원 구분', membership.grades.map((g) => [g.name, g.condition])],
   ['인증 서류', membership.documents.map((d) => [d.who, d.document])],
-  ['회원 권한', membership.benefits],
+  ['정회원 혜택', membership.benefits],
   ['연회비', membership.fee],
   ['가입 방법', membership.process],
 ];
@@ -28,8 +28,10 @@ const items: [string, string | string[][]][] = [
         {items.map(([label, value]) => (
           <div>
             <dt>{label}</dt>
-            <dd class:list={{ muted: !value }}>
-              {Array.isArray(value) ? <ul>{value.map(([name, text]) => <li><strong>{name}</strong>: {text}</li>)}</ul> : value || '준비 중'}
+            <dd class:list={{ muted: !value.length }}>
+              {!value.length ? '준비 중' : typeof value === 'string' ? value : (
+                <ul>{value.map((v) => typeof v === 'string' ? <li>{v}</li> : <li><strong>{v[0]}</strong>: {v[1]}</li>)}</ul>
+              )}
             </dd>
           </div>
         ))}

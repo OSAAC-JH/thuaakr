@@ -53,7 +53,8 @@ export const membership = {
     { who: '재학생', document: '재학증명서' },
     { who: '비학위 과정 수료자', document: '수료증' },
   ],
-  benefits: '',
+  /** 정회원 혜택. 한 항목에 하나씩 적습니다. */
+  benefits: [] as string[],
   process: '',
   fee: '',
 };
