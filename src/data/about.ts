@@ -13,14 +13,17 @@ export interface Officer {
   role: string;
   duty: string;
   name: string;
+  /** 지휘 계통이 아닌 자문 역할이면 점선으로 표시 */
+  advisory?: boolean;
 }
 
-/** 운영 구조의 근거: 칭화교우총회 등록 페이지(이사회, 회장), 2022년 제5회 칭화포럼 기사(부회장, 사무총장) */
+/** 이사회와 회장의 관계는 칭화교우총회 등록 페이지, 임원 명단은 교우회가 알려준 2027년 기준 */
+export const officersAsOf = '2027년';
 export const board: Officer = { role: '이사회', duty: '집행 기구', name: '' };
-export const president: Officer = { role: '회장', duty: '일상 업무 총괄', name: '' };
+export const president: Officer = { role: '회장', duty: '일상 업무 총괄', name: '박승찬' };
 export const officers: Officer[] = [
-  { role: '부회장', duty: '', name: '' },
-  { role: '사무총장', duty: '', name: '' },
+  { role: '부회장', duty: '', name: '김용경' },
+  { role: '고문', duty: '', name: '김동영', advisory: true },
 ];
 
 export const contact = {

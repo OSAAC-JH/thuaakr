@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { board, contact, greeting, history, officers, president } from '../../data/about';
+import { board, contact, greeting, history, officers, officersAsOf, president } from '../../data/about';
 
 const sections = [
   ['greeting', '회장 인사말'],
@@ -84,14 +84,14 @@ const pending = '준비 중';
                 <div class="box main"><strong>{president.role}</strong><span>{president.name || pending}</span></div>
                 <ul class="branch">
                   {officers.map((o) => (
-                    <li><div class="box"><strong>{o.role}</strong><span>{o.name || pending}</span></div></li>
+                    <li class:list={{ advisory: o.advisory }}><div class="box"><strong>{o.role}</strong><span>{o.name || pending}</span></div></li>
                   ))}
                 </ul>
               </li>
             </ul>
           </li>
         </ul>
-        <p class="small muted">공개된 자료로 정리한 구조입니다. 현재 임원 명단은 확인한 뒤 올립니다.</p>
+        <p class="small muted">{officersAsOf} 임원 기준입니다.</p>
       </section>
 
       <section id="bylaws">
@@ -137,7 +137,7 @@ const pending = '준비 중';
   .chart ul { position: relative; padding-top: 2rem; }
   .chart ul::before { content: ''; position: absolute; top: 0; left: 50%; height: 2rem; border-left: 1px solid var(--purple); }
   .box { display: inline-grid; min-width: 9rem; padding: 0.75rem 1.25rem; border: 1px solid var(--purple); border-radius: var(--radius); }
-  .box span { font-size: var(--text-small); color: var(--ink-muted); }
+  .box span { color: var(--ink-muted); }
   .main { color: #fff; background: var(--purple); }
   .main span { color: inherit; }
   .chart .branch { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 26rem; margin-inline: auto; }
@@ -148,6 +148,9 @@ const pending = '준비 중';
   .branch > li:first-child::before { left: 50%; }
   .branch > li:last-child::before { right: 50%; }
   .branch > li::after { content: ''; position: absolute; top: 0; left: 50%; height: 1rem; border-left: 1px solid var(--purple); }
+  .branch > .advisory::before { border-top-style: dashed; }
+  .branch > .advisory::after { border-left-style: dashed; }
+  .advisory .box { border-style: dashed; }
   .branch .box { width: 100%; min-width: 0; max-width: 11rem; }
 
   @media (width >= 64rem) {
