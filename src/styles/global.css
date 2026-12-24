@@ -18,6 +18,18 @@ h2 { font-size: var(--text-h1); }
 h3 { font-size: var(--text-h3); font-weight: 600; line-height: 1.5; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--purple); text-underline-offset: 0.2em; }
+/* 새 탭으로 여는 외부 링크 앞의 아이콘. 글자 색과 크기를 따릅니다. */
+a[target='_blank']::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.3em;
+  vertical-align: -0.05em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.75'%3E%3Cpath d='M6.5 2.5h-4v11h11v-4M9.5 1.5h5v5M14 2 7.5 8.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 :lang(zh) { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; word-break: normal; }
 :focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 
