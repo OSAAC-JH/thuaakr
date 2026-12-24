@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoticeList from '../../components/NoticeList.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { notices } from '../../data/news';
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base
+  title="교우회 소식 | 칭화대학 한국교우회"
+  description="칭화대학 한국교우회의 공지사항을 안내합니다. 총회와 모임, 모집 등 교우회 소식을 확인하실 수 있습니다."
+>
+  <PageIntro title="교우회 소식">총회와 모임, 모집 등 교우회 공지사항을 안내합니다.</PageIntro>
+
+  <div class="wrap page">
+    <section>
+      <h2>공지사항</h2>
+      <NoticeList notices={notices} />
+    </section>
+    <section>
+      <h2>행사 일정</h2>
+      <div>
+        <p>칭화포럼과 칭화인의 밤 등 행사 일정과 지난 행사 기록은 행사 페이지에서 확인하실 수 있습니다.</p>
+        <p><a class="go" href={`${home}events/`}>행사 보기</a></p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--space-3) var(--space-5); }
+  section { padding-block: var(--space-4); }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: var(--text-h2); margin-bottom: var(--space-2); }
+  .go { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  @media (width >= 64rem) {
+    section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-5); padding-block: var(--space-5); }
+    h2 { margin: 0; }
+  }
+</style>

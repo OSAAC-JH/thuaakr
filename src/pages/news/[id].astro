@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ext from '../../components/Ext.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { dot } from '../../data/events';
+import { notices, type Notice } from '../../data/news';
+
+export const getStaticPaths = () => notices.map((notice) => ({ params: { id: notice.id }, props: { notice } }));
+
+interface Props { notice: Notice }
+const { notice } = Astro.props;
+const news = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/`;
+---
+<Base title={`${notice.title} | 칭화대학 한국교우회`} description={notice.summary}>
+  <PageIntro title={notice.title} parent={{ label: '교우회 소식', href: news }}><time datetime={notice.date}>{dot(notice.date)}</time></PageIntro>
+
+  <div class="wrap page">
+    {notice.paragraphs.map((text) => <p>{text}</p>)}
+    {notice.links && (
+      <ul>
+        {notice.links.map((l) => <li><Ext href={l.url}>{l.label}</Ext></li>)}
+      </ul>
+    )}
+    <p class="back"><a href={news}>공지사항 목록</a></p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--space-5) var(--space-6); }
+  .page > p { max-width: var(--width-text); }
+  .page > p + p { margin-top: var(--space-2); }
+  ul { margin-top: var(--space-3); }
+  li :global(a), .back a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .page > .back { margin-top: var(--space-4); }
+</style>
