@@ -6,15 +6,18 @@ import PageIntro from '../../components/PageIntro.astro';
 import { membership } from '../../data/about';
 
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const items = [
+const items: [string, string | string[][]][] = [
   ['가입 자격', membership.eligibility],
+  ['회원 구분', membership.grades.map((g) => [g.name, g.condition])],
+  ['인증 서류', membership.documents.map((d) => [d.who, d.document])],
+  ['회원 권한', membership.benefits],
+  ['연회비', membership.fee],
   ['가입 방법', membership.process],
-  ['회비', membership.fee],
 ];
 ---
 <Base
   title="참여 | 칭화대학 한국교우회"
-  description="칭화대학 한국교우회(韩国清华校友会, THUAAKR)의 가입 자격과 가입 방법, 회비, 문의처를 안내합니다."
+  description="칭화대학 한국교우회(韩国清华校友会, THUAAKR)의 가입 자격과 회원 구분, 인증 서류, 문의처를 안내합니다."
 >
   <PageIntro title="참여">칭화대학 한국교우회 가입과 문의 방법을 안내합니다.</PageIntro>
 
@@ -22,7 +25,14 @@ const items = [
     <section id="membership">
       <h2>가입 안내</h2>
       <dl class="rows">
-        {items.map(([label, text]) => <div><dt>{label}</dt><dd class:list={{ muted: !text }}>{text || '준비 중'}</dd></div>)}
+        {items.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd class:list={{ muted: !value }}>
+              {Array.isArray(value) ? <ul>{value.map(([name, text]) => <li><strong>{name}</strong>: {text}</li>)}</ul> : value || '준비 중'}
+            </dd>
+          </div>
+        ))}
       </dl>
     </section>
     <section id="inquiry">
@@ -41,6 +51,8 @@ const items = [
   section { padding-block: var(--space-4); }
   h2 { font-size: var(--text-h2); margin-bottom: var(--space-2); }
   dd :global(a) { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; }
+  dd strong { font-weight: 600; }
+  dd li + li { margin-top: 0.25rem; }
   dd p + p { margin-top: var(--space-1); }
   @media (width >= 64rem) {
     section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-5); padding-block: var(--space-5); }

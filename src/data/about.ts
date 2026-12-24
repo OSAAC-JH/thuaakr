@@ -43,7 +43,17 @@ export const contact = {
 
 /** 참여 페이지의 가입 안내. 비어 있으면 '준비 중'으로 나옵니다. */
 export const membership = {
-  eligibility: '칭화대학 동문이라면 누구나 가입하실 수 있습니다.',
+  eligibility: '칭화대학 졸업생과 재학생, 비학위 과정 수료자라면 누구나 가입하실 수 있습니다.',
+  grades: [
+    { name: '정회원', condition: '동문 인증 후 연회비를 납부한 교우' },
+    { name: '준회원', condition: '동문 인증을 마친 교우와 재학생' },
+  ],
+  documents: [
+    { who: '졸업생', document: '졸업증서' },
+    { who: '재학생', document: '재학증명서' },
+    { who: '비학위 과정 수료자', document: '수료증' },
+  ],
+  benefits: '',
   process: '',
   fee: '',
 };
