@@ -91,10 +91,10 @@ const branch = [...deputies, { role: '사무국', name: `${secretariat.length}�
         </ul>
         <table>
           <caption>사무국</caption>
-          <thead><tr><th scope="col">이름(전공/입학년도)</th><th scope="col">담당 업무</th></tr></thead>
+          <thead><tr><th scope="col">이름</th><th scope="col">전공(입학)</th><th scope="col">담당</th></tr></thead>
           <tbody>
             {secretariat.map((m) => (
-              <tr><th scope="row">{m.name}({m.major}/{m.entered}입학)</th><td>{m.duty}</td></tr>
+              <tr><th scope="row">{m.name}</th><td>{m.major}({m.entered})</td><td>{m.duty}</td></tr>
             ))}
           </tbody>
         </table>
@@ -159,7 +159,8 @@ const branch = [...deputies, { role: '사무국', name: `${secretariat.length}�
   caption { margin-bottom: 0.75rem; font-size: var(--text-h3); font-weight: 600; text-align: left; }
   th, td { padding: 0.75rem 0.75rem 0.75rem 0; border-block: 1px solid var(--line); font-weight: 400; }
   thead th { color: var(--ink-muted); font-size: var(--text-small); }
-  thead th:first-child { width: 62%; }
+  thead th:first-child { width: 25%; }
+  thead th:nth-child(2) { width: 45%; }
 
   @media (width >= 64rem) {
     .page { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-5) var(--space-6); }
