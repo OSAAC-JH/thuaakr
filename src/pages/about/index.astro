@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import { board, contact, greeting, history, officers, president } from '../../data/about';
+
+const sections = [
+  ['greeting', '회장 인사말'],
+  ['purpose', '목적과 활동'],
+  ['history', '연혁'],
+  ['organization', '조직'],
+  ['bylaws', '회칙'],
+  ['contact', '연락처'],
+];
+const pending = '준비 중';
+---
+<Base
+  title="교우회 소개 | 칭화대학 한국교우회"
+  description="칭화대학 한국교우회(韩国清华校友会, THUAAKR)의 목적과 연혁, 조직, 회칙, 연락처를 안내합니다. 1999년에 시작해 2022년 칭화교우총회에 정식 등록했습니다."
+>
+  <div class="intro">
+    <div class="wrap">
+      <h1>교우회 소개</h1>
+      <p>칭화대학 한국교우회는 한국에 있는 칭화대학 동문들의 모임입니다. 1999년 베이징의 한국인 유학생들이 시작했고, 2022년 칭화교우총회에 정식 등록했습니다. 비영리 단체이며 정치와 종교에 중립을 지킵니다.</p>
+    </div>
+  </div>
+
+  <div class="wrap page">
+    <nav aria-label="교우회 소개 목차">
+      <ul>
+        {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="sections">
+      <section id="greeting">
+        <h2>회장 인사말</h2>
+        {greeting.paragraphs.length > 0 ? (
+          <>
+            {greeting.paragraphs.map((text) => <p>{text}</p>)}
+            <p class="signature">{greeting.signature}</p>
+          </>
+        ) : (
+          <p class="empty muted">회장 인사말은 준비 중입니다.</p>
+        )}
+      </section>
+
+      <section id="purpose">
+        <h2>목적과 활동</h2>
+        <ol class="rows">
+          <li>
+            <h3>교우를 잇습니다</h3>
+            <p>교훈 ‘자강불식 후덕재물’(<span lang="zh-Hans">自强不息，厚德载物</span>)의 정신으로 한국의 칭화 교우가 마음을 기댈 수 있는 모임을 만듭니다.</p>
+          </li>
+          <li>
+            <h3>모교와 소통합니다</h3>
+            <p>교우와 칭화대학 사이에서 소식을 전하고 교류를 돕습니다.</p>
+          </li>
+          <li>
+            <h3>한국과 중국의 교류를 돕습니다</h3>
+            <p>해마다 여는 칭화포럼에서 정계와 학계 인사가 교우와 함께 중국의 정치·경제 현안을 이야기합니다. 한국의 다른 화교·화인 단체, 동문회와도 교류합니다.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="history">
+        <h2>연혁</h2>
+        <ol class="rows">
+          {history.map((item, i) => (
+            <li>
+              <span class:list={['year', { 'sr-only': history[i - 1]?.year === item.year }]}>{item.year}년</span>
+              <p>{item.text} <a class="small" href={item.url} target="_blank" rel="noopener">출처<span class="sr-only">: {item.text} (중국어, 새 창)</span></a></p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="organization">
+        <h2>조직</h2>
+        <p>이사회가 집행 기구를 맡고, 추대된 회장이 일상 업무를 책임집니다.</p>
+        <ul class="chart">
+          <li>
+            <div class="box"><strong>{board.role}</strong><span>{board.duty}</span></div>
+            <ul>
+              <li>
+                <div class="box main"><strong>{president.role}</strong><span>{president.name || pending}</span></div>
+                <ul class="branch">
+                  {officers.map((o) => (
+                    <li><div class="box"><strong>{o.role}</strong><span>{o.name || pending}</span></div></li>
+                  ))}
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <p class="small muted">공개된 자료로 정리한 구조입니다. 현재 임원 명단은 확인한 뒤 올립니다.</p>
+      </section>
+
+      <section id="bylaws">
+        <h2>회칙</h2>
+        <p class="empty muted">회칙 전문은 준비 중입니다.</p>
+      </section>
+
+      <section id="contact">
+        <h2>연락처</h2>
+        <dl class="rows">
+          <div><dt>이메일</dt><dd>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span class="muted">{pending}</span>}</dd></div>
+          <div><dt>주소</dt><dd>{contact.address || <span class="muted">{pending}</span>}</dd></div>
+          <div><dt>총회 등록 정보</dt><dd><a href="https://www.tsinghua.org.cn/info/4108/42253.htm" target="_blank" rel="noopener">칭화교우총회의 한국교우회 소개<span class="sr-only"> (중국어, 새 창)</span></a></dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .intro { padding-block: var(--space-5); color: #fff; background: var(--purple); }
+  .intro h1 { font-size: var(--text-h1); margin-bottom: var(--space-2); }
+  .intro p { max-width: var(--width-text); }
+
+  .page { padding-block: var(--space-4) var(--space-5); }
+  nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  section { padding-block: var(--space-4); }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: var(--text-h2); margin-bottom: var(--space-2); }
+  section > p { max-width: var(--width-text); }
+  section > p + p { margin-top: var(--space-2); }
+  .signature { font-weight: 600; }
+
+  ol { margin: 0; padding: 0; list-style: none; }
+  .year { color: var(--purple); font-weight: 600; font-variant-numeric: tabular-nums; }
+  #history p { grid-column: -2; }
+  #history a { display: inline-block; padding: 0.625rem; margin: -0.625rem 0; }
+
+  /* 조직도: 중첩 목록을 선으로 이어 그립니다. */
+  .chart { margin-block: var(--space-3); text-align: center; }
+  .chart ul { position: relative; padding-top: 2rem; }
+  .chart ul::before { content: ''; position: absolute; top: 0; left: 50%; height: 2rem; border-left: 1px solid var(--purple); }
+  .box { display: inline-grid; min-width: 9rem; padding: 0.75rem 1.25rem; border: 1px solid var(--purple); border-radius: var(--radius); }
+  .box span { font-size: var(--text-small); color: var(--ink-muted); }
+  .main { color: #fff; background: var(--purple); }
+  .main span { color: inherit; }
+  .chart .branch { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 26rem; margin-inline: auto; }
+  .branch::before { height: 1rem !important; }
+  .branch { padding-top: 1rem !important; }
+  .branch > li { position: relative; padding: 1rem 0.375rem 0; }
+  .branch > li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid var(--purple); }
+  .branch > li:first-child::before { left: 50%; }
+  .branch > li:last-child::before { right: 50%; }
+  .branch > li::after { content: ''; position: absolute; top: 0; left: 50%; height: 1rem; border-left: 1px solid var(--purple); }
+  .branch .box { width: 100%; min-width: 0; max-width: 11rem; }
+
+  @media (width >= 64rem) {
+    .page { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-5) var(--space-6); }
+    nav ul { position: sticky; top: 7rem; display: block; border-left: 1px solid var(--line); padding-left: 1.25rem; }
+    section:first-child { padding-top: 0; }
+    section { padding-block: var(--space-5); }
+  }
+</style>

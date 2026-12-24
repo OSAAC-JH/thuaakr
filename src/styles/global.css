@@ -26,3 +26,9 @@ a { color: var(--purple); text-underline-offset: 0.2em; }
 .small { font-size: var(--text-small); }
 time { font-variant-numeric: tabular-nums; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 왼쪽에 날짜·항목, 오른쪽에 내용을 두는 목록 */
+.rows > * { display: grid; gap: 0.25rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.rows > :last-child { border-bottom: 1px solid var(--line); }
+.rows dt { color: var(--purple); font-weight: 600; }
+@media (width >= 48rem) { .rows > * { grid-template-columns: 9rem minmax(0, 1fr); } }

@@ -26,6 +26,7 @@ npm run dev
 
 - 모교소식: `src/data/feed.json`. 수집 에이전트의 JSON과 필드가 같으며, 지금은 원문을 확인한 5건만 있습니다.
 - 홈 화면 문구: `src/pages/index.astro`
+- 교우회 소개(인사말, 연혁, 임원, 연락처): `src/data/about.ts`. 비어 있는 값은 화면에 '준비 중'으로 나옵니다.
 
 ## Claude Code 플러그인
 
