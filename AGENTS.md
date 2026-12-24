@@ -30,6 +30,7 @@
 - OneDrive 폴더에서는 `npm install`이 매우 느립니다. 폴더 밖에 복사하거나 복제해서 설치·빌드합니다.
 - 명령: `npm install`, `npm run dev`, `npm run build`, `npm run preview`
 - 내부 링크는 `import.meta.env.BASE_URL`을 기준으로 만듭니다. 시험판 주소에 `/thuaakr`가 붙기 때문입니다.
+- 모든 링크는 새 탭에서 열립니다(`Base.astro`의 `<base target="_blank">`). 같은 페이지 안의 이동과 메일·전화 링크에만 `target="_self"`를 적습니다.
 
 ## 파일 위치
 
