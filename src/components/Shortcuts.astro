@@ -1,0 +1,13 @@
+---
+import { shortcuts } from '../data/feed';
+---
+<ul aria-label="칭화대학 바로가기">
+  {shortcuts.map(([label, url]) => (
+    <li><a href={url} target="_blank" rel="noopener">{label}<span class="sr-only"> (중국어, 새 창)</span></a></li>
+  ))}
+</ul>
+
+<style>
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>

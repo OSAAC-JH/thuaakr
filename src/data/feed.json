@@ -1,5 +1,75 @@
 [
   {
+    "id": "130094",
+    "category": "events",
+    "badge": "행사·포럼",
+    "date": "2026-12-24",
+    "title_ko": "제121회 칭화논단, 메탄 감축과 기후변화 대응 강연",
+    "summary_ko": "글로벌 메탄 허브 최고경영자이자 전 칠레 환경부 장관인 마르셀로 메나카라스코 초청 강연(12월 18일)",
+    "title_zh": "马塞洛·梅纳-卡拉斯科做客清华论坛第121讲 畅谈甲烷在应对气候变化中的关键作用",
+    "url": "https://www.tsinghua.edu.cn/info/1177/130094.htm"
+  },
+  {
+    "id": "130101",
+    "category": "campus",
+    "badge": "모교 뉴스",
+    "date": "2026-12-24",
+    "title_ko": "2026년 졸업생 취업 현황 발표",
+    "summary_ko": "중국 내 중점 분야 주요 기관 취업률 80% 이상, 해외 진학 비율 6.0% (2026년 12월 9일 기준)",
+    "title_zh": "2026届清华毕业生最新就业数据出炉 超八成在国内重要领域重点单位就业",
+    "url": "https://www.tsinghua.edu.cn/info/1182/130101.htm"
+  },
+  {
+    "id": "130044",
+    "category": "research",
+    "badge": "최신 연구",
+    "date": "2026-12-23",
+    "title_ko": "양자 오류를 실시간으로 정정하는 병렬 신경망 해독 기술",
+    "summary_ko": "컴퓨터학과 천젠신 연구팀 등이 개발, 초전도 양자 프로세서 ‘쭈충즈 3호’에서 검증",
+    "title_zh": "计算机系陈建鑫团队合作破解量子纠错实时解码吞吐量难题",
+    "url": "https://www.tsinghua.edu.cn/info/1175/130044.htm"
+  },
+  {
+    "id": "130090",
+    "category": "research",
+    "badge": "최신 연구",
+    "date": "2026-12-23",
+    "title_ko": "귀금속을 쓰지 않는 수소 생산용 촉매 전극 개발",
+    "summary_ko": "화학공학과 왕바오궈 연구팀, 알칼리 수전해에서 높은 전류 밀도로 장시간 안정 운전 확인",
+    "title_zh": "化工系王保国团队在非贵金属制氢催化电极研究取得新进展",
+    "url": "https://www.tsinghua.edu.cn/info/1175/130090.htm"
+  },
+  {
+    "id": "130080",
+    "category": "events",
+    "badge": "행사·포럼",
+    "date": "2026-12-22",
+    "title_ko": "제8회 칭화회강 개최",
+    "summary_ko": "12월 19~20일 하이난 링수이에서 문명 교류와 아시아의 가치를 주제로 토론, 국내외 학자 등 100여 명 참가",
+    "title_zh": "第八届“清华会讲”举行 聚焦“文明互鉴与亚洲价值的新发现”",
+    "url": "https://www.tsinghua.edu.cn/info/1177/130080.htm"
+  },
+  {
+    "id": "130042",
+    "category": "research",
+    "badge": "최신 연구",
+    "date": "2026-12-22",
+    "title_ko": "물리 이론과 AI를 결합한 초전도 물질 탐색 방법",
+    "summary_ko": "물리학과 쉬융·돤원후이 연구팀 등이 약 200만 종의 물질을 선별해 초전도 후보 물질 예측",
+    "title_zh": "物理系徐勇、段文晖与合作者提出物理-AI协同驱动的超导材料发现新方法",
+    "url": "https://www.tsinghua.edu.cn/info/1175/130042.htm"
+  },
+  {
+    "id": "43796",
+    "category": "heritage",
+    "badge": "인물 이야기",
+    "date": "2026-12-16",
+    "title_ko": "핵물리학자 덩자셴을 기억하며",
+    "summary_ko": "1983년 뤄부포 핵실험장에서의 첫 만남과 유족을 찾아간 기억을 담은 회고",
+    "title_zh": "永远的马兰花",
+    "url": "https://www.tsinghua.org.cn/info/1951/43796.htm"
+  },
+  {
     "id": "43794",
     "category": "heritage",
     "badge": "인물 이야기",
@@ -8,6 +78,37 @@
     "summary_ko": "1993년 핵물리학자 펑환우의 자택에서 진행한 인터뷰 회고",
     "title_zh": "彭桓武访谈追记",
     "url": "https://www.tsinghua.org.cn/info/1951/43794.htm"
+  },
+  {
+    "id": "43784",
+    "category": "alumni",
+    "badge": "동문회 소식",
+    "date": "2026-12-09",
+    "title_ko": "톈진 동문회 2026년 회원대표대회와 연차총회 개최",
+    "summary_ko": "12월 5일 톈진에서 동문 300명 가까이 참석, 동문회 설립 45주년",
+    "title_zh": "水木致远 津门同心——天津校友会2026年会员代表大会暨年会举行",
+    "url": "https://www.tsinghua.org.cn/info/1013/43784.htm"
+  },
+  {
+    "id": "43785",
+    "category": "heritage",
+    "badge": "인물 이야기",
+    "date": "2026-12-09",
+    "title_ko": "허우샹린과 항공유 국산화",
+    "summary_ko": "석유화학자 허우샹린 연구팀이 1950~60년대 항공유 국산화 과정에서 겪은 시행착오",
+    "title_zh": "侯祥麟：一滴油的远征",
+    "url": "https://www.tsinghua.org.cn/info/1951/43785.htm"
+  },
+  {
+    "id": "1192",
+    "category": "ug_adm",
+    "badge": "본과",
+    "date": "2026-12-09",
+    "title_ko": "칭화대·홍콩중문대 경제학 복수학위 2027학년도 모집",
+    "summary_ko": "두 대학에서 2년씩 공부하고 학사 학위를 각각 취득, 2027년 2월 28일 17시(베이징 시간) 접수 마감",
+    "title_zh": "Tsinghua University-The Chinese University of Hong Kong Dual Undergraduate Degree Programme in Economics, 2027 Entry",
+    "url": "https://international.join-tsinghua.edu.cn/info/1082/1192.htm",
+    "lang": "en"
   },
   {
     "id": "43782",
@@ -20,6 +121,17 @@
     "url": "https://www.tsinghua.org.cn/info/1013/43782.htm"
   },
   {
+    "id": "1191",
+    "category": "ug_adm",
+    "badge": "본과",
+    "date": "2026-12-08",
+    "title_ko": "추청퉁 수학 영재 과정 2027년 2차 모집",
+    "summary_ko": "전 세계 중고등학생 대상, 학부부터 박사까지 이어지는 수학 인재 양성 과정. 접수 기간 2026년 12월 8~20일",
+    "title_zh": "Tsinghua University 2027 Yau Mathematical Sciences Leaders Program (Second Round) Admissions Guidelines",
+    "url": "https://international.join-tsinghua.edu.cn/info/1047/1191.htm",
+    "lang": "en"
+  },
+  {
     "id": "43776",
     "category": "campus",
     "badge": "모교 뉴스",
@@ -28,6 +140,88 @@
     "summary_ko": "전체 선정자 370명 중 칭화대 교수 11명, 동문 15명 이상 (칭화교우총회 집계)",
     "title_zh": "多位清华人当选2027年国际电气和电子工程师协会会士",
     "url": "https://www.tsinghua.org.cn/info/1014/43776.htm"
+  },
+  {
+    "id": "43766",
+    "category": "alumni",
+    "badge": "동문회 소식",
+    "date": "2026-12-02",
+    "title_ko": "칭화 교우 평생학습 지원 사업 역사반 개강",
+    "summary_ko": "11월 28일 개강식 개최, 교우 120명이 온·오프라인으로 참가",
+    "title_zh": "“清华校友终身学习支持计划·历史班”开班",
+    "url": "https://www.tsinghua.org.cn/info/1012/43766.htm"
+  },
+  {
+    "id": "43761",
+    "category": "events",
+    "badge": "행사·포럼",
+    "date": "2026-12-01",
+    "title_ko": "제78회 칭화 교우 학습의 날, 우주 전파 관측 강연",
+    "summary_ko": "리디 천문학과 주임이 전파망원경 FAST의 건설 배경과 관측 성과 소개, 온·오프라인으로 1,000여 명 참여",
+    "title_zh": "李菂主讲“清华校友学习日”第78讲：倾听宇宙",
+    "url": "https://www.tsinghua.org.cn/info/1012/43761.htm"
+  },
+  {
+    "id": "43728",
+    "category": "alumni",
+    "badge": "동문회 소식",
+    "date": "2026-11-26",
+    "title_ko": "제28차 칭화대 교우사업회의, 창사에서 개최",
+    "summary_ko": "11월 21~22일 국내외 동문 단체 대표 150명 가까이 참석, 올해 사업 보고와 회원대표대회 진행",
+    "title_zh": "清华大学第二十八次校友工作会议在长沙举行",
+    "url": "https://www.tsinghua.org.cn/info/1012/43728.htm"
+  },
+  {
+    "id": "43723",
+    "category": "heritage",
+    "badge": "인물 이야기",
+    "date": "2026-11-24",
+    "title_ko": "리정다오 탄생 100주년, 물리학자의 삶과 업적",
+    "summary_ko": "노벨 물리학상 수상자 리정다오의 연구와 인재 양성을 돌아본 제자 세대의 글",
+    "title_zh": "回望李政道百年人生：求索科学 跨域起舞",
+    "url": "https://www.tsinghua.org.cn/info/1951/43723.htm"
+  },
+  {
+    "id": "43532",
+    "category": "alumni",
+    "badge": "동문회 소식",
+    "date": "2026-10-03",
+    "title_ko": "제4회 유럽 칭화 교우대회, 파리에서 개최",
+    "summary_ko": "9월 26~27일 유럽 각지의 교우와 가족 200여 명 참석, 리루밍 총장 축사",
+    "title_zh": "“智汇塞纳·逐梦同心”——第四届欧洲清华校友大会在巴黎举行",
+    "url": "https://www.tsinghua.org.cn/info/1012/43532.htm"
+  },
+  {
+    "id": "1185",
+    "category": "ug_adm",
+    "badge": "본과",
+    "date": "2026-09-24",
+    "title_ko": "쯔징서원 영어 이공계 학부 과정 2027년 모집",
+    "summary_ko": "국제학생 대상 영어 과정, 2027년 2월 28일 17시(베이징 시간) 접수 마감",
+    "title_zh": "Tsinghua University Zijing College Global Talents in Science and Engineering Program Admission Guide 2027",
+    "url": "https://international.join-tsinghua.edu.cn/info/1082/1185.htm",
+    "lang": "en"
+  },
+  {
+    "id": "1183",
+    "category": "ug_adm",
+    "badge": "본과",
+    "date": "2026-09-24",
+    "title_ko": "즈산서원 영어 사회과학 학부 과정 2027년 모집",
+    "summary_ko": "정치·경제·사회학과 데이터를 함께 배우는 국제학생 대상 영어 과정, 2027년 2월 28일 17시(베이징 시간) 접수 마감",
+    "title_zh": "Tsinghua University Zhishan College Politics, Economics and Sociology for Global Leaders in Smart Society Program Admission Guide 2027",
+    "url": "https://international.join-tsinghua.edu.cn/info/1082/1183.htm",
+    "lang": "en"
+  },
+  {
+    "id": "yz-tuition-2027",
+    "category": "grad_adm",
+    "badge": "연구생",
+    "date": "2026-09-23",
+    "title_ko": "2027년 국제 연구생 학비 안내",
+    "summary_ko": "2027년 석사·박사 과정에 입학하는 국제학생의 학비 목록",
+    "title_zh": "2027年国际研究生学费列表",
+    "url": "https://yzbm.tsinghua.edu.cn/publish/s05/s0501/detail/bb745c8c-e817-4532-8cc1-70fa21bae1b5"
   },
   {
     "id": "43134",
@@ -48,5 +242,15 @@
     "summary_ko": "전자 동문카드 입장 방법 및 가족·지인 동반 신청 안내",
     "title_zh": "清华大学建校115周年校友返校指南",
     "url": "https://www.tsinghua.org.cn/info/3252/42960.htm"
+  },
+  {
+    "id": "42861",
+    "category": "notice",
+    "badge": "공지·안내",
+    "date": "2026-03-09",
+    "title_ko": "2026년 칭화 교우 마웨한배 운동회 규정",
+    "summary_ko": "탁구, 배드민턴, 테니스, 달리기, 바둑, 브리지, 골프 등 종목별 대회 운영 방식과 단체 성적 집계 기준",
+    "title_zh": "2026年清华校友“马约翰杯”运动会总规程",
+    "url": "https://www.tsinghua.org.cn/info/3252/42861.htm"
   }
 ]

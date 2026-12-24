@@ -1,0 +1,40 @@
+---
+import { dot } from '../data/events';
+import { sectionOf, type FeedItem } from '../data/feed';
+
+/** label: 날짜 옆에 표시할 구분. 목록 전체가 같은 구분이면 'none' */
+interface Props { items: FeedItem[]; label?: 'section' | 'badge' | 'none' }
+const { items, label = 'section' } = Astro.props;
+---
+<ul>
+  {items.map((item) => (
+    <li>
+      <p class="meta small muted">
+        {label !== 'none' && <span>{label === 'badge' ? item.badge : sectionOf(item)}</span>}
+        <time datetime={item.date}>{dot(item.date)}</time>
+      </p>
+      <div>
+        <h3><a href={item.url} target="_blank" rel="noopener">{item.title_ko}<span class="sr-only"> ({item.lang === 'en' ? '영어' : '중국어'} 원문, 새 창)</span></a></h3>
+        <p class="original" lang={item.lang ?? 'zh-Hans'}>{item.title_zh}</p>
+        <p>{item.summary_ko}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { border-top: 2px solid var(--purple); }
+  /* 제목 링크의 누르는 영역을 줄 전체로 넓힙니다. */
+  li { position: relative; display: grid; gap: 0.5rem 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  h3 a:hover { color: var(--purple); text-decoration: underline; }
+  .meta { display: flex; gap: 1rem; }
+  .meta span { color: var(--purple); font-weight: 600; }
+  .original { color: var(--ink-muted); font-size: 0.9375rem; margin-bottom: 0.5rem; }
+  @media (width >= 48rem) {
+    li { grid-template-columns: 7rem minmax(0, 1fr); }
+    .meta { flex-direction: column; gap: 0.125rem; }
+  }
+  @media (width >= 64rem) { li { grid-template-columns: 9rem minmax(0, 1fr); } }
+</style>
