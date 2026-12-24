@@ -1,11 +1,13 @@
 # 칭화대학 한국교우회 홈페이지
 
-현재 단계: 홈 화면 시험판. Astro + TypeScript + 일반 CSS로 만듭니다.
+Astro + TypeScript + 일반 CSS로 만듭니다.
 
 시험판: https://osaac-jh.github.io/thuaakr/ (`main`에 올리면 자동으로 갱신)
 
 이 저장소는 공개되어 있습니다. 교우 명단, 연락처, 비밀번호, API 키는 올리지 마세요.
 
+- 작업 지침: [AGENTS.md](AGENTS.md)
+- 진행 상황과 남은 일: [docs/handoff.md](docs/handoff.md)
 - 기획안(메뉴·디자인·문구 원칙): [docs/outline.md](docs/outline.md)
 - 사이트맵: [docs/sitemap.md](docs/sitemap.md)
 - 디자인 가이드와 로고: [resources](resources/README.md)
@@ -28,7 +30,7 @@ npm run dev
 - 모교소식: `src/data/feed.json`. 수집 에이전트의 JSON과 필드가 같으며, 지금은 원문을 확인한 5건만 있습니다.
 - 홈 화면 문구: `src/pages/index.astro`
 - 행사(예정, 지난 행사, 칭화포럼): `src/data/events.ts`
-- 교우회 소개(인사말, 연혁, 임원, 연락처): `src/data/about.ts`. 비어 있는 값은 화면에 '준비 중'으로 나옵니다.
+- 교우회 소개(인사말, 연혁, 임원, 사무국, 연락처): `src/data/about.ts`. 비어 있는 값은 화면에 '준비 중'으로 나옵니다.
 
 ## Claude Code 플러그인
 
@@ -41,6 +43,4 @@ npm run dev
 
 ## 정식 공개 전에 할 일
 
-- 칭화대 로고 사용 허가 확인
-- `src/layouts/Base.astro`의 `noindex` 삭제
-- 대표 연락처, 가입 방법, 행사 일정 채우기
+[docs/handoff.md](docs/handoff.md)에서 관리합니다.
