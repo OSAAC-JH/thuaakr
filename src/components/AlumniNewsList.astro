@@ -1,9 +1,13 @@
 ---
-import type { AlumniNews } from '../data/alumni';
+import { linkExpiry, type AlumniNews } from '../data/alumni';
 import { dot } from '../data/events';
 import Ext from './Ext.astro';
 interface Props { items: AlumniNews[] }
-const { items } = Astro.props;
+// 기한이 지난 링크는 빌드할 때 빼고, 빌드한 뒤에 기한이 지난 링크는 아래 스크립트가 지웁니다.
+const items = Astro.props.items.map((n) => {
+  const until = linkExpiry(n);
+  return { ...n, until, link: until && Date.now() >= until ? undefined : n.link };
+});
 ---
 {items.length > 0 ? (
   <ol class="rows">
@@ -12,9 +16,9 @@ const { items } = Astro.props;
         <time datetime={n.date}>{dot(n.date)}</time>
         <div>
           <h3>{n.title}</h3>
-          {n.details && <ul class="details">{n.details.map((d) => <li>{d.label}: {d.value}</li>)}</ul>}
+          {(n.ceremony || n.details) && <ul class="details">{n.ceremony && <li>{n.ceremony.type}: <time datetime={`${n.ceremony.at}+09:00`}>{dot(n.ceremony.at).replace('T', ' ')}</time></li>}{n.details?.map((d) => <li>{d.label}: {d.value}</li>)}</ul>}
           {n.summary && <p class="muted">{n.summary}</p>}
-          {n.link && <p class="link small"><Ext href={n.link.url} lang={n.link.lang}>{n.link.label}</Ext></p>}
+          {n.link && <p class="link small" data-until={n.until}><Ext href={n.link.url} lang={n.link.lang}>{n.link.label}</Ext></p>}
         </div>
       </li>
     ))}
@@ -23,8 +27,14 @@ const { items } = Astro.props;
   <p class="muted">등록된 글이 없습니다.</p>
 )}
 
+<script>
+  for (const link of document.querySelectorAll<HTMLElement>('[data-until]')) {
+    if (Date.now() >= Number(link.dataset.until)) link.remove();
+  }
+</script>
+
 <style>
-  time { color: var(--purple); font-weight: 600; }
+  .rows > li > time { color: var(--purple); font-weight: 600; }
   .details { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   .link :global(a) { display: inline-flex; align-items: center; min-height: 2.75rem; }
 </style>

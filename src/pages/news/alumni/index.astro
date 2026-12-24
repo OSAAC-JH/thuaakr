@@ -24,8 +24,8 @@ const news = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/`;
       <h2>소식 보내기</h2>
       <dl class="rows">
         <div><dt>소식 분야</dt><dd><ul>{categories.map((c) => <li><strong>{c.name}</strong>: {c.summary}</li>)}</ul></dd></div>
-        <div><dt>보내실 내용</dt><dd>이름, 전공, 입학년도, 소식 내용, 채용 페이지나 관련 기사의 주소</dd></div>
-        <div><dt>게재 기준</dt><dd>누구나 볼 수 있는 페이지이므로 본인(부고는 유족)이 공개에 동의한 소식만 게재합니다. 개인 연락처와 계좌번호는 싣지 않습니다.</dd></div>
+        <div><dt>보내실 내용</dt><dd>이름, 전공, 입학년도, 소식 내용, 관련 주소(모바일 청첩장·부고, 채용 페이지, 기사 등). 경조사는 예식 또는 발인 일시 포함</dd></div>
+        <div><dt>게재 기준</dt><dd>누구나 볼 수 있는 페이지이므로 본인(부고는 유족)이 공개에 동의한 소식만 게재합니다. 개인 연락처와 계좌번호는 싣지 않습니다. 경조사 링크는 예식 또는 발인 72시간 뒤에 삭제합니다.</dd></div>
         <div><dt>보내실 곳</dt><dd><ContactEmail /></dd></div>
       </dl>
     </section>
