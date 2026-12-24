@@ -21,7 +21,7 @@ const forum = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}events/forum/`;
             <li>
               <time datetime={e.date}>{dot(e.date)}</time>
               <div>
-                <h3>{e.url ? <a href={e.url}>{e.title}</a> : e.title}</h3>
+                <h3>{e.url ? <a href={e.url} target="_blank" rel="noopener">{e.title}<span class="sr-only"> (새 창)</span></a> : e.title}</h3>
                 <p class="muted">{e.place}</p>
                 {e.note && <p>{e.note}</p>}
               </div>

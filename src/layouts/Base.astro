@@ -24,8 +24,6 @@ const org = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* 모든 링크를 새 탭으로 엽니다. 같은 페이지 안의 이동과 메일·전화 링크에는 target="_self"를 적습니다. */}
-    <base target="_blank" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {/* 시험판이 검색에 나오지 않게 합니다. 정식 공개 때 지웁니다. */}
@@ -39,7 +37,7 @@ const org = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(org)} />
   </head>
   <body>
-    <a class="skip" target="_self" href="#main">본문으로 건너뛰기</a>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
     <Header />
     <main id="main"><slot /></main>
     <footer>

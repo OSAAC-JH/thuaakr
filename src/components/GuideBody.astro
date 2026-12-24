@@ -8,7 +8,7 @@ const { label, sections } = Astro.props;
 <div class="wrap guide">
   <nav aria-label={`${label} 목차`}>
     <ul>
-      {sections.map(([id, name]) => <li><a target="_self" href={`#${id}`}>{name}</a></li>)}
+      {sections.map(([id, name]) => <li><a href={`#${id}`}>{name}</a></li>)}
     </ul>
   </nav>
   <div>
