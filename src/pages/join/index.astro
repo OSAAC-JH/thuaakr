@@ -54,6 +54,8 @@ const items: [string, string | (string | string[])[]][] = [
   h2 { font-size: var(--text-h2); margin-bottom: var(--space-2); }
   dd :global(a) { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; }
   dd strong { font-weight: 600; }
+  dd ul { padding-left: 1.25rem; list-style: disc; }
+  dd li::marker { color: var(--purple); }
   dd li + li { margin-top: 0.25rem; }
   dd p + p { margin-top: var(--space-1); }
   @media (width >= 64rem) {
