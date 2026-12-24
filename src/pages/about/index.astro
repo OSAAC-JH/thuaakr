@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import { board, contact, greeting, history, officers, officersAsOf, president } from '../../data/about';
+import { board, contact, greeting, history, officers, officersAsOf, president, secretariat } from '../../data/about';
 
 const sections = [
   ['greeting', '회장 인사말'],
@@ -12,6 +12,8 @@ const sections = [
   ['contact', '연락처'],
 ];
 const pending = '준비 중';
+const [advisors, deputies] = [officers.filter((o) => o.advisory), officers.filter((o) => !o.advisory)];
+const branch = [...deputies, { role: '사무국', name: `${secretariat.length}명`, advisory: false }, ...advisors];
 ---
 <Base
   title="교우회 소개 | 칭화대학 한국교우회"
@@ -79,7 +81,7 @@ const pending = '준비 중';
               <li>
                 <div class="box main"><strong>{president.role}</strong><span>{president.name || pending}</span></div>
                 <ul class="branch">
-                  {officers.map((o) => (
+                  {branch.map((o) => (
                     <li class:list={{ advisory: o.advisory }}><div class="box"><strong>{o.role}</strong><span>{o.name || pending}</span></div></li>
                   ))}
                 </ul>
@@ -87,6 +89,15 @@ const pending = '준비 중';
             </ul>
           </li>
         </ul>
+        <table>
+          <caption>사무국</caption>
+          <thead><tr><th scope="col">이름(전공/입학년도)</th><th scope="col">담당 업무</th></tr></thead>
+          <tbody>
+            {secretariat.map((m) => (
+              <tr><th scope="row">{m.name}({m.major}/{m.entered}입학)</th><td>{m.duty}</td></tr>
+            ))}
+          </tbody>
+        </table>
         <p class="small muted">{officersAsOf} 임원 기준</p>
       </section>
 
@@ -142,7 +153,13 @@ const pending = '준비 중';
   .branch > .advisory::before { border-top-style: dashed; }
   .branch > .advisory::after { border-left-style: dashed; }
   .advisory .box { border-style: dashed; }
-  .branch .box { width: 100%; min-width: 0; max-width: 11rem; }
+  .branch .box { width: 100%; min-width: 0; max-width: 11rem; padding-inline: 0.5rem; }
+
+  table { width: 100%; margin-block: var(--space-3) var(--space-2); border-collapse: collapse; text-align: left; }
+  caption { margin-bottom: 0.75rem; font-size: var(--text-h3); font-weight: 600; text-align: left; }
+  th, td { padding: 0.75rem 0.75rem 0.75rem 0; border-block: 1px solid var(--line); font-weight: 400; }
+  thead th { color: var(--ink-muted); font-size: var(--text-small); }
+  thead th:first-child { width: 62%; }
 
   @media (width >= 64rem) {
     .page { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-5); padding-block: var(--space-5) var(--space-6); }
