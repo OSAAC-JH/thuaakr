@@ -6,6 +6,7 @@
 
 이 저장소는 공개되어 있습니다. 교우 명단, 연락처, 비밀번호, API 키는 올리지 마세요.
 
+- 기획안(메뉴·디자인·문구 원칙): [docs/outline.md](docs/outline.md)
 - 사이트맵: [docs/sitemap.md](docs/sitemap.md)
 - 디자인 가이드와 로고: [resources](resources/README.md)
 - AI 검색 노출(GEO) 방침: [docs/geo.md](docs/geo.md)

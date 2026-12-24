@@ -8,9 +8,9 @@ const forum = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}events/forum/`;
 ---
 <Base
   title="행사 | 칭화대학 한국교우회"
-  description="칭화대학 한국교우회의 예정 행사와 지난 행사를 안내합니다. 칭화포럼과 칭화인의 밤 기록을 볼 수 있습니다."
+  description="칭화포럼, 칭화인의 밤 등 칭화대학 한국교우회의 행사 일정과 지난 행사 기록을 안내합니다."
 >
-  <PageIntro title="행사">한국의 칭화 교우가 만나는 자리입니다. 한중 현안을 이야기하는 칭화포럼과 교우의 친목을 다지는 칭화인의 밤을 엽니다.</PageIntro>
+  <PageIntro title="행사">칭화포럼과 칭화인의 밤 등 교우회 행사를 안내합니다.</PageIntro>
 
   <div class="wrap page">
     <section id="upcoming">
@@ -29,14 +29,14 @@ const forum = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}events/forum/`;
           ))}
         </ol>
       ) : (
-        <p class="muted">다음 행사 일정이 정해지면 여기에 알려드립니다.</p>
+        <p class="muted">예정된 행사가 없습니다. 일정이 확정되면 안내해 드리겠습니다.</p>
       )}
     </section>
 
     <section id="forum">
       <h2>칭화포럼</h2>
-      <p>2016년에 시작한 한국교우회의 대표 행사입니다. 전문가와 교우가 모여 한국과 중국의 외교, 경제, 사회 현안을 이야기합니다.</p>
-      <p><a class="go" href={forum}>칭화포럼 소개와 역대 주제 보기</a></p>
+      <p>2016년 첫 회를 개최한 한국교우회의 대표 행사입니다. 전문가와 교우가 외교·경제 등 한중 현안을 논의합니다.</p>
+      <p><a class="go" href={forum}>칭화포럼 소개 및 역대 주제</a></p>
     </section>
 
     <section id="past">

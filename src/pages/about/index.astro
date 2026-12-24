@@ -5,9 +5,9 @@ import { board, contact, greeting, history, officers, officersAsOf, president } 
 
 const sections = [
   ['greeting', '회장 인사말'],
-  ['purpose', '목적과 활동'],
+  ['purpose', '설립 목적'],
   ['history', '연혁'],
-  ['organization', '조직'],
+  ['organization', '조직도'],
   ['bylaws', '회칙'],
   ['contact', '연락처'],
 ];
@@ -15,9 +15,9 @@ const pending = '준비 중';
 ---
 <Base
   title="교우회 소개 | 칭화대학 한국교우회"
-  description="칭화대학 한국교우회(韩国清华校友会, THUAAKR)의 목적과 연혁, 조직, 회칙, 연락처를 안내합니다. 1999년에 시작해 2022년 칭화교우총회에 정식 등록했습니다."
+  description="칭화대학 한국교우회(韩国清华校友会, THUAAKR)의 설립 목적과 연혁, 조직도, 회칙, 연락처 안내. 1999년에 출발해 2022년 칭화교우총회에 정식 등록되었습니다."
 >
-  <PageIntro title="교우회 소개">칭화대학 한국교우회는 한국에 있는 칭화대학 동문들의 모임입니다. 1999년 베이징의 한국인 유학생들이 시작했고, 2022년 칭화교우총회에 정식 등록했습니다. 비영리 단체이며 정치와 종교에 중립을 지킵니다.</PageIntro>
+  <PageIntro title="교우회 소개">칭화대학 한국교우회는 한국에서 활동하는 칭화대학 동문 단체입니다. 1999년 베이징 한국인 유학생 모임으로 출발해 2022년 칭화교우총회에 정식 등록되었습니다. 비영리 단체로서 정치적·종교적 중립을 지킵니다.</PageIntro>
 
   <div class="wrap page">
     <nav aria-label="교우회 소개 목차">
@@ -40,19 +40,19 @@ const pending = '준비 중';
       </section>
 
       <section id="purpose">
-        <h2>목적과 활동</h2>
+        <h2>설립 목적</h2>
         <ol class="rows">
           <li>
-            <h3>교우를 잇습니다</h3>
-            <p>교훈 ‘자강불식 후덕재물’(<span lang="zh-Hans">自强不息，厚德载物</span>)의 정신으로 한국의 칭화 교우가 마음을 기댈 수 있는 모임을 만듭니다.</p>
+            <h3>교우 간 친목</h3>
+            <p>교훈 ‘자강불식 후덕재물’(<span lang="zh-Hans">自强不息，厚德载物</span>)의 정신을 바탕으로 교우 간 친목과 유대를 다집니다.</p>
           </li>
           <li>
-            <h3>모교와 소통합니다</h3>
-            <p>교우와 칭화대학 사이에서 소식을 전하고 교류를 돕습니다.</p>
+            <h3>모교와의 교류</h3>
+            <p>모교 소식을 교우에게 전하고, 교우와 칭화대학 간 교류를 지원합니다.</p>
           </li>
           <li>
-            <h3>한국과 중국의 교류를 돕습니다</h3>
-            <p>칭화포럼을 열어 전문가와 교우가 함께 한국과 중국의 현안을 이야기합니다. 한국의 다른 화교·화인 단체, 동문회와도 교류합니다.</p>
+            <h3>한중 우호 증진</h3>
+            <p>칭화포럼을 개최해 전문가, 교우와 함께 한중 현안을 논의합니다. 국내 화교·화인 단체 및 다른 동문회와도 교류합니다.</p>
           </li>
         </ol>
       </section>
@@ -70,8 +70,8 @@ const pending = '준비 중';
       </section>
 
       <section id="organization">
-        <h2>조직</h2>
-        <p>이사회가 집행 기구를 맡고, 추대된 회장이 일상 업무를 책임집니다.</p>
+        <h2>조직도</h2>
+        <p>이사회는 교우회의 집행 기구이며, 추대로 선출된 회장이 일상 업무를 총괄합니다.</p>
         <ul class="chart">
           <li>
             <div class="box"><strong>{board.role}</strong><span>{board.duty}</span></div>
@@ -87,7 +87,7 @@ const pending = '준비 중';
             </ul>
           </li>
         </ul>
-        <p class="small muted">{officersAsOf} 임원 기준입니다.</p>
+        <p class="small muted">{officersAsOf} 임원 기준</p>
       </section>
 
       <section id="bylaws">
@@ -100,7 +100,7 @@ const pending = '준비 중';
         <dl class="rows">
           <div><dt>이메일</dt><dd>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <span class="muted">{pending}</span>}</dd></div>
           <div><dt>주소</dt><dd>{contact.address || <span class="muted">{pending}</span>}</dd></div>
-          <div><dt>총회 등록 정보</dt><dd><a href="https://www.tsinghua.org.cn/info/4108/42253.htm" target="_blank" rel="noopener">칭화교우총회의 한국교우회 소개<span class="sr-only"> (중국어, 새 창)</span></a></dd></div>
+          <div><dt>총회 등록 정보</dt><dd><a href="https://www.tsinghua.org.cn/info/4108/42253.htm" target="_blank" rel="noopener">칭화교우총회 한국교우회 소개<span class="sr-only"> (중국어, 새 창)</span></a></dd></div>
         </dl>
       </section>
     </div>
