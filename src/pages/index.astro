@@ -70,6 +70,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <div>
       <h2>교우회 소식</h2>
       <p class="more"><a href={`${home}news/`}>전체 공지사항 보기</a></p>
+      <p><a class="go" href={`${home}news/alumni/`}>동문 소식 보기</a></p>
     </div>
     {notices.length > 0 ? (
       <ul class="rows">
@@ -167,7 +168,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   .guides { display: grid; gap: var(--space-3); }
   .guides a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .more { margin-top: var(--space-1); }
-  .more a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  :is(.more a, .go) { display: inline-flex; align-items: center; min-height: 2.75rem; }
   #join p + p { margin-top: var(--space-2); }
 
   @media (width >= 48rem) {

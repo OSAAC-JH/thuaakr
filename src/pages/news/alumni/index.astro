@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AlumniNewsList from '../../../components/AlumniNewsList.astro';
+import ContactEmail from '../../../components/ContactEmail.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import { alumniNews, categories } from '../../../data/alumni';
+
+const news = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/`;
+---
+<Base
+  title="동문 소식 | 칭화대학 한국교우회"
+  description="칭화대학 한국 동문의 경조사, 채용공고, 사업과 성과 소식을 전하고 소식을 보내는 방법을 안내합니다."
+>
+  <PageIntro title="동문 소식" parent={{ label: '교우회 소식', href: news }}>동문의 경조사와 채용공고, 사업과 성과 소식을 전합니다.</PageIntro>
+
+  <div class="wrap page">
+    {categories.map((c) => (
+      <section id={c.id}>
+        <h2>{c.name}</h2>
+        <AlumniNewsList items={alumniNews.filter((n) => n.category === c.id)} />
+      </section>
+    ))}
+    <section id="submit">
+      <h2>소식 보내기</h2>
+      <dl class="rows">
+        <div><dt>소식 분야</dt><dd><ul>{categories.map((c) => <li><strong>{c.name}</strong>: {c.summary}</li>)}</ul></dd></div>
+        <div><dt>보내실 내용</dt><dd>이름, 전공, 입학년도, 소식 내용, 채용 페이지나 관련 기사의 주소</dd></div>
+        <div><dt>게재 기준</dt><dd>누구나 볼 수 있는 페이지이므로 본인(부고는 유족)이 공개에 동의한 소식만 게재합니다. 개인 연락처와 계좌번호는 싣지 않습니다.</dd></div>
+        <div><dt>보내실 곳</dt><dd><ContactEmail /></dd></div>
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--space-3) var(--space-5); }
+  section { padding-block: var(--space-4); }
+  section + section { border-top: 1px solid var(--line); }
+  dd ul { padding-left: 1.25rem; list-style: disc; }
+  dd li::marker { color: var(--purple); }
+  dd strong { font-weight: 600; }
+  h2 { font-size: var(--text-h2); margin-bottom: var(--space-2); }
+  dd :global(a) { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; }
+  @media (width >= 64rem) {
+    section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-5); padding-block: var(--space-5); }
+    section > h2 { margin: 0; }
+  }
+</style>

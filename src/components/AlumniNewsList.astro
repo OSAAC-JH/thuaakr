@@ -1,0 +1,30 @@
+---
+import type { AlumniNews } from '../data/alumni';
+import { dot } from '../data/events';
+import Ext from './Ext.astro';
+interface Props { items: AlumniNews[] }
+const { items } = Astro.props;
+---
+{items.length > 0 ? (
+  <ol class="rows">
+    {items.map((n) => (
+      <li id={n.id}>
+        <time datetime={n.date}>{dot(n.date)}</time>
+        <div>
+          <h3>{n.title}</h3>
+          {n.details && <ul class="details">{n.details.map((d) => <li>{d.label}: {d.value}</li>)}</ul>}
+          {n.summary && <p class="muted">{n.summary}</p>}
+          {n.link && <p class="link small"><Ext href={n.link.url} lang={n.link.lang}>{n.link.label}</Ext></p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+) : (
+  <p class="muted">등록된 글이 없습니다.</p>
+)}
+
+<style>
+  time { color: var(--purple); font-weight: 600; }
+  .details { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .link :global(a) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>
