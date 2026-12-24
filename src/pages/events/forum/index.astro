@@ -1,0 +1,39 @@
+---
+import Base from '../../../layouts/Base.astro';
+import EventList from '../../../components/EventList.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import { forums } from '../../../data/events';
+
+const events = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}events/`;
+const last = forums[0];
+---
+<Base
+  title="칭화포럼 | 칭화대학 한국교우회"
+  description={`칭화포럼은 칭화대학 한국교우회가 2016년에 시작한 한중 관계 포럼입니다. ${last.date.slice(0, 4)}년까지 ${last.forum}회 열었습니다. 역대 주제와 장소를 정리했습니다.`}
+>
+  <PageIntro title="칭화포럼" parent={{ label: '행사', href: events }}>칭화포럼은 칭화대학 한국교우회가 2016년에 시작한 한중 관계 포럼입니다. {last.date.slice(0, 4)}년까지 {last.forum}회 열었습니다.</PageIntro>
+
+  <div class="wrap page">
+    <section>
+      <h2>어떤 행사인가요?</h2>
+      <p>외교, 경제, 법률, 학계의 전문가가 발제와 좌담을 맡고, 교우와 한중 기업인이 함께 듣고 이야기합니다. 2022년부터는 포럼에 이어 교우 친목 행사인 ‘칭화인의 밤’도 열었습니다.</p>
+    </section>
+    <section>
+      <h2>이름이 여러 가지인가요?</h2>
+      <p>모두 같은 포럼입니다. 초기에는 ‘칭화 차이나 인사이트 포럼’, 최근에는 ‘칭화 인사이트 포럼’으로 열었습니다. 칭화교우총회는 <span lang="zh-Hans">清华论坛</span>(칭화포럼)으로 소개합니다.</p>
+    </section>
+    <section>
+      <h2>역대 칭화포럼</h2>
+      <EventList events={forums} />
+      <p class="small muted note">언론 보도와 칭화교우총회 기록으로 정리했습니다. 제3회 기록은 확인하고 있습니다.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--space-3) var(--space-5); }
+  section { max-width: 56rem; padding-block: var(--space-4) var(--space-2); }
+  h2 { font-size: var(--text-h2); margin-bottom: var(--space-2); }
+  section > p { max-width: var(--width-text); }
+  .note { margin-top: var(--space-2); }
+</style>

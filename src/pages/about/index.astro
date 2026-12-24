@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
 import { board, contact, greeting, history, officers, officersAsOf, president } from '../../data/about';
 
 const sections = [
@@ -16,12 +17,7 @@ const pending = '준비 중';
   title="교우회 소개 | 칭화대학 한국교우회"
   description="칭화대학 한국교우회(韩国清华校友会, THUAAKR)의 목적과 연혁, 조직, 회칙, 연락처를 안내합니다. 1999년에 시작해 2022년 칭화교우총회에 정식 등록했습니다."
 >
-  <div class="intro">
-    <div class="wrap">
-      <h1>교우회 소개</h1>
-      <p>칭화대학 한국교우회는 한국에 있는 칭화대학 동문들의 모임입니다. 1999년 베이징의 한국인 유학생들이 시작했고, 2022년 칭화교우총회에 정식 등록했습니다. 비영리 단체이며 정치와 종교에 중립을 지킵니다.</p>
-    </div>
-  </div>
+  <PageIntro title="교우회 소개">칭화대학 한국교우회는 한국에 있는 칭화대학 동문들의 모임입니다. 1999년 베이징의 한국인 유학생들이 시작했고, 2022년 칭화교우총회에 정식 등록했습니다. 비영리 단체이며 정치와 종교에 중립을 지킵니다.</PageIntro>
 
   <div class="wrap page">
     <nav aria-label="교우회 소개 목차">
@@ -56,7 +52,7 @@ const pending = '준비 중';
           </li>
           <li>
             <h3>한국과 중국의 교류를 돕습니다</h3>
-            <p>해마다 여는 칭화포럼에서 정계와 학계 인사가 교우와 함께 중국의 정치·경제 현안을 이야기합니다. 한국의 다른 화교·화인 단체, 동문회와도 교류합니다.</p>
+            <p>칭화포럼을 열어 전문가와 교우가 함께 한국과 중국의 현안을 이야기합니다. 한국의 다른 화교·화인 단체, 동문회와도 교류합니다.</p>
           </li>
         </ol>
       </section>
@@ -67,7 +63,7 @@ const pending = '준비 중';
           {history.map((item, i) => (
             <li>
               <span class:list={['year', { 'sr-only': history[i - 1]?.year === item.year }]}>{item.year}년</span>
-              <p>{item.text} <a class="small" href={item.url} target="_blank" rel="noopener">출처<span class="sr-only">: {item.text} (중국어, 새 창)</span></a></p>
+              <p>{item.text} <a class="small" href={item.url} target="_blank" rel="noopener">출처<span class="sr-only">: {item.text} (새 창)</span></a></p>
             </li>
           ))}
         </ol>
@@ -112,10 +108,6 @@ const pending = '준비 중';
 </Base>
 
 <style>
-  .intro { padding-block: var(--space-5); color: #fff; background: var(--purple); }
-  .intro h1 { font-size: var(--text-h1); margin-bottom: var(--space-2); }
-  .intro p { max-width: var(--width-text); }
-
   .page { padding-block: var(--space-4) var(--space-5); }
   nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
@@ -127,7 +119,6 @@ const pending = '준비 중';
   section > p + p { margin-top: var(--space-2); }
   .signature { font-weight: 600; }
 
-  ol { margin: 0; padding: 0; list-style: none; }
   .year { color: var(--purple); font-weight: 600; font-variant-numeric: tabular-nums; }
   #history p { grid-column: -2; }
   #history a { display: inline-block; padding: 0.625rem; margin: -0.625rem 0; }

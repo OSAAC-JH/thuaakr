@@ -1,0 +1,24 @@
+---
+import { dot, type PastEvent } from '../data/events';
+interface Props { events: PastEvent[] }
+const { events } = Astro.props;
+---
+<ol class="rows">
+  {events.map((e) => (
+    <li>
+      <time datetime={e.date}>{dot(e.date)}</time>
+      <div>
+        <h3>{e.title}</h3>
+        {e.topic && <p>주제: {e.topic}</p>}
+        <p class="muted">{e.note}</p>
+        <p class="small">{e.place && <span class="muted">{e.place}</span>}<a href={e.source.url} target="_blank" rel="noopener">{e.source.name} 기사<span class="sr-only">: {e.title} ({e.source.lang && `${e.source.lang}, `}새 창)</span></a></p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  time { color: var(--purple); font-weight: 600; }
+  .small { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+  .small a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>

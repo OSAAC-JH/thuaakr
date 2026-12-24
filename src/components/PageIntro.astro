@@ -1,0 +1,19 @@
+---
+interface Props { title: string; parent?: { label: string; href: string } }
+const { title, parent } = Astro.props;
+---
+<div class="intro">
+  <div class="wrap">
+    {parent && <p class="parent"><a href={parent.href}>{parent.label}</a></p>}
+    <h1>{title}</h1>
+    <p class="lead"><slot /></p>
+  </div>
+</div>
+
+<style>
+  .intro { padding-block: var(--space-5); color: #fff; background: var(--purple); }
+  h1 { font-size: var(--text-h1); margin-bottom: var(--space-2); }
+  .lead { max-width: var(--width-text); }
+  .parent a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #fff; }
+  .intro :focus-visible { outline-color: #fff; }
+</style>

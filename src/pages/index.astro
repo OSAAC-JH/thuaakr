@@ -2,24 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import emblem from '../../resources/logo/tsinghua-emblem-white.png';
+import { dot, past, upcoming } from '../data/events';
 import { feed, sectionOf } from '../data/feed';
-
-const dot = (date: string) => date.replaceAll('-', '.');
-
-const pastEvents = [
-  {
-    date: '2022-08-03',
-    title: '제5회 칭화포럼',
-    note: '한중 수교 30주년을 맞아 미래 협력의 과제를 논의했습니다. 서울에서 교우와 전문가 약 100명이 참석했습니다.',
-    url: 'https://www.tsinghua.org.cn/info/1013/37499.htm',
-  },
-  {
-    date: '2019-12-07',
-    title: '2019년 한국교우회 연례 모임',
-    note: '칭화교우총회 방문단이 서울을 찾아 한국 교우 30여 명과 만났습니다.',
-    url: 'https://www.tsinghua.org.cn/info/1013/23879.htm',
-  },
-];
 
 const shortcuts = [
   ['학사일정', 'https://www.tsinghua.edu.cn/zjqh/syxx/qhxl.htm'],
@@ -27,7 +11,7 @@ const shortcuts = [
   ['교내 셔틀', 'https://www.tsinghua.edu.cn/zjqh/syxx/xyjt.htm'],
   ['캠퍼스 지도', 'https://www.tsinghua.edu.cn/zjqh/xyfg/xydt.htm'],
 ];
-const about = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}about/`;
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Base
   title="칭화대학 한국교우회"
@@ -40,7 +24,7 @@ const about = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}about/`;
         <p>칭화대학 한국교우회는 1999년 베이징의 한국인 유학생들이 시작한 동문 모임입니다. 2022년 칭화교우총회에 정식 등록했습니다.</p>
         <p class="actions">
           <a class="primary" href="#join">가입 안내</a>
-          <a href="#events">교우회 행사</a>
+          <a href={`${home}events/`}>교우회 행사</a>
         </p>
       </div>
       <Image src={emblem} alt="칭화대학 교표" width={400} height={400} densities={[1, 2]} loading="eager" fetchpriority="high" />
@@ -50,19 +34,31 @@ const about = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}about/`;
   <section id="events" class="wrap split">
     <div>
       <h2>행사</h2>
-      <p>칭화포럼은 한국교우회가 2016년에 시작한 대표 행사입니다. 정치, 경제, 학계 전문가와 교우가 모여 한국과 중국의 현안을 이야기합니다.</p>
+      <p>칭화포럼은 한국교우회가 2016년에 시작한 대표 행사입니다. 전문가와 교우가 모여 한국과 중국의 현안을 이야기합니다.</p>
+      <p class="more"><a href={`${home}events/`}>행사 모두 보기</a></p>
     </div>
     <div>
       <h3>예정 행사</h3>
-      <p class="empty muted">다음 행사 일정이 정해지면 여기에 알려드립니다.</p>
+      {upcoming.length > 0 ? (
+        <ul class="rows upcoming">
+          {upcoming.slice(0, 2).map((e) => (
+            <li>
+              <time datetime={e.date}>{dot(e.date)}</time>
+              <div><strong>{e.title}</strong><p class="muted">{e.place}</p></div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty muted">다음 행사 일정이 정해지면 여기에 알려드립니다.</p>
+      )}
       <h3>지난 행사</h3>
       <ul class="rows">
-        {pastEvents.map((e) => (
+        {past.slice(0, 3).map((e) => (
           <li>
             <time datetime={e.date}>{dot(e.date)}</time>
             <div>
-              <a href={e.url} target="_blank" rel="noopener">{e.title}<span class="sr-only"> (중국어 원문, 새 창)</span></a>
-              <p class="muted">{e.note}</p>
+              <strong>{e.title}</strong>
+              <p class="muted">{e.topic ?? e.note}</p>
             </div>
           </li>
         ))}
@@ -136,7 +132,7 @@ const about = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}about/`;
     <div>
       <h2>교우회 소개</h2>
       <p>한국의 칭화 교우를 잇고, 모교와 소통하며, 한국과 중국의 교류에 힘을 보탭니다. 비영리 단체이며 정치와 종교에 중립을 지킵니다.</p>
-      <p class="more"><a href={about}>교우회 소개 자세히 보기</a></p>
+      <p class="more"><a href={`${home}about/`}>교우회 소개 자세히 보기</a></p>
     </div>
     <dl class="rows">
       <div><dt>1999년</dt><dd>베이징의 한국인 유학생들이 자발적으로 모임을 시작</dd></div>
@@ -172,14 +168,15 @@ const about = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}about/`;
   .split + .split { border-top: 1px solid var(--line); }
   h2 + p { margin-top: var(--space-2); max-width: var(--width-text); }
   .empty { margin: 0.5rem 0 var(--space-4); }
+  .upcoming { margin-bottom: var(--space-4); }
 
   h3 + .rows { margin-top: 0.75rem; }
   .rows time { color: var(--purple); font-weight: 600; }
-  .rows a, .rows strong { font-weight: 600; font-size: var(--text-h3); }
+  .rows strong { font-weight: 600; font-size: var(--text-h3); }
 
   /* 제목 링크의 누르는 영역을 줄 전체로 넓힙니다. */
-  .rows li, .feed li { position: relative; }
-  .rows li a::after, .feed h3 a::after { content: ''; position: absolute; inset: 0; }
+  .feed li { position: relative; }
+  .feed h3 a::after { content: ''; position: absolute; inset: 0; }
 
   .tint { background: var(--purple-tint); }
   .tint + .split { border-top: 0; }
