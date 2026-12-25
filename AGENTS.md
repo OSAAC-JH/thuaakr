@@ -8,7 +8,8 @@
 
 | 문서 | 내용 |
 |---|---|
-| [docs/handoff.md](docs/handoff.md) | 진행 상황, 남은 일, 확인이 필요한 사항 |
+| [docs/handoff.md](docs/handoff.md) | 진행 상황, 결정 사항, 남은 일 |
+| [docs/checklist.md](docs/checklist.md) | 사용자와 교우회가 확인할 항목. 새 항목이 생기거나 답을 받으면 갱신 |
 | [docs/outline.md](docs/outline.md) | 메뉴, 디자인, 문구 원칙 |
 | [docs/sitemap.md](docs/sitemap.md) | 세부 메뉴와 단계, 모교소식 피드 연결 |
 | [docs/geo.md](docs/geo.md) | AI 검색 노출 방침, 공식 명칭 |

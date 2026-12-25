@@ -174,8 +174,7 @@ Content-Type: application/json
 
 ## 정할 사항
 
-- 정회원과 준회원의 권한 차이
-- 하루 등록 한도
+정회원과 준회원의 권한 차이, 하루 등록 한도는 [checklist.md](checklist.md)의 B5, B10에서 관리합니다.
 
 ## 근거
 
