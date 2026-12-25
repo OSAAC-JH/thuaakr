@@ -3,6 +3,8 @@
  * 이 저장소는 공개되어 있고 지운 글도 기록에 남습니다. 본인(부고는 유족)이 게재에 동의한 내용만 올리고,
  * 개인 연락처, 계좌번호, 생년월일은 넣지 마세요.
  */
+import { samples } from './alumni-samples';
+
 export const categories = [
   { id: 'family', name: '경조사', view: 'board', summary: '결혼, 부고 등 동문의 경조사' },
   { id: 'jobs', name: '채용공고', view: 'board', summary: '동문이 재직하거나 운영하는 회사의 정규직, 계약직, 인턴 채용' },
@@ -75,96 +77,10 @@ export const keyInfo = (n: AlumniNews): string[] => {
   return [];
 };
 
-/** '[예시]' 소식은 화면 확인용입니다. 정식 공개 전에 지웁니다. */
-const sample = '화면을 보여 드리기 위한 예시이며 실제 소식이 아닙니다.';
-const all: AlumniNews[] = [
-  {
-    id: 'sample-wedding',
-    category: 'family',
-    date: '2026-12-23',
-    title: '[예시] ○○○ 교우 결혼',
-    summary: sample,
-    ceremony: { type: '예식', at: '2027-01-09T13:00' },
-    details: [{ label: '장소', value: '○○예식장' }],
-    links: [{ label: '모바일 청첩장', url: 'https://example.com/' }],
-  },
-  {
-    id: 'sample-obituary',
-    category: 'family',
-    date: '2026-12-15',
-    title: '[예시] ○○○ 교우 부친상',
-    summary: sample,
-    ceremony: { type: '발인', at: '2026-12-17T08:00' },
-    details: [{ label: '빈소', value: '○○병원 장례식장' }],
-    links: [{ label: '모바일 부고', url: 'https://example.com/' }],
-  },
-  {
-    id: 'sample-job',
-    category: 'jobs',
-    date: '2026-12-21',
-    title: '[예시] ○○회사 중국 사업 담당자 채용',
-    summary: sample,
-    employment: '정규직',
-    deadline: '2027-01-31',
-    details: [{ label: '근무지', value: '서울' }],
-  },
-  {
-    id: 'sample-intern',
-    category: 'jobs',
-    date: '2026-12-19',
-    title: '[예시] ○○회사 여름방학 인턴 모집',
-    summary: sample,
-    employment: '인턴',
-    details: [{ label: '근무지', value: '베이징' }],
-  },
-  {
-    id: 'sample-business',
-    category: 'activity',
-    date: '2026-12-18',
-    title: '[예시] ○○○ 교우, 한중 무역 회사 창업',
-    summary: sample,
-    links: [{ label: '회사 링크드인', url: 'https://www.linkedin.com/company/linkedin/', lang: '영어' }],
-  },
-  {
-    id: 'sample-award',
-    category: 'activity',
-    date: '2026-12-10',
-    title: '[예시] ○○○ 교우, 한중 교류 공로상 수상',
-    summary: sample,
-  },
-  {
-    id: 'sample-youtube',
-    category: 'content',
-    date: '2026-12-22',
-    title: '[예시] ○○○ 교우의 유튜브 영상',
-    summary: sample,
-    links: [{ label: '유튜브 영상', url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', lang: '영어' }],
-  },
-  {
-    id: 'sample-instagram',
-    category: 'content',
-    date: '2026-12-20',
-    title: '[예시] ○○○ 교우의 인스타그램',
-    summary: sample,
-    links: [{ label: '인스타그램', url: 'https://www.instagram.com/instagram/', lang: '영어' }],
-  },
-  {
-    id: 'sample-facebook',
-    category: 'content',
-    date: '2026-12-16',
-    title: '[예시] ○○○ 교우의 페이스북 페이지',
-    summary: sample,
-    links: [{ label: '페이스북', url: 'https://www.facebook.com/facebook', lang: '영어' }],
-  },
-  {
-    id: 'sample-column',
-    category: 'columns',
-    date: '2026-12-14',
-    title: '[예시] 칭화에서 보낸 시간',
-    author: '○○○(전공, 입학년도)',
-    paragraphs: [sample, '기고문 본문은 문단별로 나누어 이 자리에 게재합니다.'],
-  },
-];
+/** 실제 소식은 여기에 적습니다. */
+const posts: AlumniNews[] = [];
+/** 정식 공개 전에 samples를 뺍니다. */
+const all: AlumniNews[] = [...posts, ...samples];
 
 for (const [i, n] of all.entries()) {
   // 숫자로만 된 이름은 목록의 쪽 번호와 주소가 겹칩니다.

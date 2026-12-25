@@ -7,12 +7,12 @@ import AlumniNav from '../../../../components/AlumniNav.astro';
 import PageIntro from '../../../../components/PageIntro.astro';
 import { alumniNews, categories, type AlumniNews, type Category } from '../../../../data/alumni';
 
-/** 게시판은 20건, 갤러리는 12건씩 나눕니다. */
+/** 게시판은 10건, 갤러리는 12건씩 나눕니다. 게시판 첫 쪽에서는 스크롤하면 다음 쪽을 이어 붙입니다. */
 export const getStaticPaths = (({ paginate }) =>
   categories.flatMap((c) => paginate(alumniNews.filter((n) => n.category === c.id), {
     params: { category: c.id },
     props: { current: c },
-    pageSize: c.view === 'gallery' ? 12 : 20,
+    pageSize: c.view === 'gallery' ? 12 : 10,
   }))) satisfies GetStaticPaths;
 
 interface Props { page: Page<AlumniNews>; current: Category }
@@ -30,7 +30,7 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
     <AlumniNav current={current.id} />
     <List items={page.data} />
     {page.lastPage > 1 && (
-      <nav class="pages" aria-label="쪽 번호">
+      <nav class="pages" aria-label="쪽 번호" data-endless={(current.view === 'board' && page.currentPage === 1) || undefined}>
         <ul>
           {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
             <li><a href={href(n)} aria-label={`${n}쪽`} aria-current={n === page.currentPage ? 'page' : undefined}>{n}</a></li>
@@ -38,11 +38,56 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
         </ul>
       </nav>
     )}
+    <p class="status small muted" role="status"></p>
   </div>
 </Base>
 
+<script>
+  // 쪽 번호가 화면에 가까워지면 다음 쪽의 글을 이어 붙입니다. 불러오지 못하면 쪽 번호를 그대로 둡니다.
+  const pages = document.querySelector<HTMLElement>('.pages[data-endless]');
+  const body = document.querySelector('main tbody');
+  const status = document.querySelector('.status');
+  if (pages && body && status) {
+    const rest = [...pages.querySelectorAll<HTMLAnchorElement>('a:not([aria-current])')].map((a) => a.href);
+    let busy = false;
+    pages.classList.add('waiting');
+    const near = () => pages.getBoundingClientRect().top < innerHeight + 300;
+    const load = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        while (rest.length > 0 && near()) {
+          status.textContent = '불러오는 중';
+          const res = await fetch(rest[0]);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const next = new DOMParser().parseFromString(await res.text(), 'text/html');
+          for (const row of next.querySelectorAll<HTMLElement>('main tbody tr')) {
+            if (!(Date.now() >= Number(row.dataset.until ?? Infinity))) body.append(document.adoptNode(row));
+          }
+          rest.shift();
+          status.textContent = `${body.children.length}건 표시`;
+        }
+        if (rest.length === 0) {
+          observer.disconnect();
+          pages.remove();
+          status.textContent = `전체 ${body.children.length}건`;
+        }
+      } catch {
+        observer.disconnect();
+        pages.classList.remove('waiting');
+        status.textContent = '다음 글을 불러오지 못했습니다. 쪽 번호를 눌러 주시기 바랍니다.';
+      }
+      busy = false;
+    };
+    const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) load(); }, { rootMargin: '300px' });
+    observer.observe(pages);
+  }
+</script>
+
 <style>
   .page { display: grid; gap: var(--space-3); padding-block: var(--space-3) var(--space-5); }
+  .waiting { visibility: hidden; }
+  .status { text-align: center; }
   .pages ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
   .pages a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; text-decoration: none; border-radius: var(--radius); }
   .pages a:hover { background: var(--purple-tint); }

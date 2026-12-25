@@ -57,6 +57,12 @@ const load = async (n: AlumniNews): Promise<Thumbnail | undefined> => {
   const url = n.links?.find((l) => isService(l.url))?.url;
   if (!url) return undefined;
 
+  if (!byUrl.has(url)) byUrl.set(url, fromUrl(url, n.id));
+  return byUrl.get(url);
+};
+/** 같은 주소를 여러 글에서 써도 한 번만 받습니다. */
+const byUrl = new Map<string, Promise<Thumbnail | undefined>>();
+const fromUrl = async (url: string, id: string): Promise<Thumbnail | undefined> => {
   const file = join(cacheDir, `${createHash('sha256').update(url).digest('hex').slice(0, 24)}.webp`);
   const saved = await stat(file).catch(() => undefined);
   if (!saved || Date.now() - saved.mtimeMs > REFRESH) {
@@ -66,7 +72,7 @@ const load = async (n: AlumniNews): Promise<Thumbnail | undefined> => {
       await writeFile(file, fresh.data);
       return fresh;
     } catch (error) {
-      console.warn(`[썸네일] ${n.id}: ${(error as Error).message}. ${saved ? '보관한 이미지 사용' : '글자 표지로 대체'}`);
+      console.warn(`[썸네일] ${id}: ${(error as Error).message}. ${saved ? '보관한 이미지 사용' : '글자 표지로 대체'}`);
     }
   }
   return saved && toWebp(await readFile(file));
