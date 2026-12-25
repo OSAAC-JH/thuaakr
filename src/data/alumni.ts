@@ -28,7 +28,7 @@ interface NewsBase {
   /** 모바일 청첩장·부고, 채용 페이지, 기사, 채널 등. lang에는 한국어가 아닐 때 언어를 적습니다. */
   links?: { label: string; url: string; lang?: string }[];
 }
-/** 경조사는 예식·발인 일시를 반드시 적습니다. 72시간이 지나면 링크가, 30일이 지나면 글이 자동으로 빠집니다. */
+/** 경조사는 예식·발인 일시를 반드시 적습니다. 72시간이 지나면 링크가, 10일이 지나면 글이 자동으로 빠집니다. */
 interface FamilyNews extends NewsBase {
   category: 'family';
   /** at은 한국 시간. 2027-03-20T13:00 */
@@ -64,7 +64,7 @@ const time = (n: AlumniNews, text: string) => {
 export const linkExpiry = (n: AlumniNews) => n.category === 'family' ? time(n, `${n.ceremony.at}:00`) + 72 * HOUR : undefined;
 /** 글을 내리는 시각(밀리초). 계속 두는 글이면 undefined */
 export const postExpiry = (n: AlumniNews) => {
-  if (n.category === 'family') return time(n, `${n.ceremony.at}:00`) + 30 * 24 * HOUR;
+  if (n.category === 'family') return time(n, `${n.ceremony.at}:00`) + 10 * 24 * HOUR;
   if (n.category === 'jobs' && n.deadline) return time(n, `${n.deadline}T00:00:00`) + 24 * HOUR;
   return undefined;
 };

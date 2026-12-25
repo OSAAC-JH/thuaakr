@@ -22,7 +22,7 @@ const family = make(
     return {
       ...base('family', title, i),
       category: 'family',
-      ceremony: wedding ? { type: '예식', at: `${day(20 - i)}T13:00` } : { type: '발인', at: `${day(2 - i)}T08:00` },
+      ceremony: wedding ? { type: '예식', at: `${day(20 - i)}T13:00` } : { type: '발인', at: `${day(2 - Math.ceil(i / 2))}T08:00` },
       details: [wedding ? { label: '장소', value: '○○예식장' } : { label: '빈소', value: '○○병원 장례식장' }],
       links: [{ label: wedding ? '모바일 청첩장' : '모바일 부고', url: 'https://example.com/' }],
     };

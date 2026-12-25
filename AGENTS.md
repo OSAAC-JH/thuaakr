@@ -13,7 +13,7 @@
 | [docs/sitemap.md](docs/sitemap.md) | 세부 메뉴와 단계, 모교소식 피드 연결 |
 | [docs/geo.md](docs/geo.md) | AI 검색 노출 방침, 공식 명칭 |
 | [docs/api.md](docs/api.md) | AI 비서 연동 API 규칙 초안 (3단계) |
-| [docs/approval.md](docs/approval.md) | 가입 인증과 사무국 메일 승인 규칙 초안 (3단계) |
+| [docs/signup.md](docs/signup.md) | 가입 절차, 중복 가입 방지, 게시 규칙 초안 (3단계) |
 | [docs/tech.md](docs/tech.md) | 기술 선택, 지원 환경, 호스팅 이전 |
 | [resources/README.md](resources/README.md) | 색상·로고 출처와 사용 조건 |
 
