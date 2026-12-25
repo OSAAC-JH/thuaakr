@@ -1,31 +1,38 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import AlumniNewsList from '../../../components/AlumniNewsList.astro';
+import AlumniBoard from '../../../components/AlumniBoard.astro';
+import AlumniGallery from '../../../components/AlumniGallery.astro';
+import AlumniNav from '../../../components/AlumniNav.astro';
 import ContactEmail from '../../../components/ContactEmail.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import { alumniNews, categories } from '../../../data/alumni';
 
+const latest = categories.map((c) => ({ ...c, List: c.view === 'gallery' ? AlumniGallery : AlumniBoard, items: alumniNews.filter((n) => n.category === c.id) }));
 const news = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/`;
 ---
 <Base
   title="동문 소식 | 칭화대학 한국교우회"
-  description="칭화대학 한국 동문의 경조사, 채용공고, 사업과 성과 소식을 전하고 소식을 보내는 방법을 안내합니다."
+  description="칭화대학 한국 동문의 경조사, 채용공고, 사업·성과, 강연·콘텐츠, 기고문을 전하고 소식을 보내는 방법을 안내합니다."
 >
-  <PageIntro title="동문 소식" parent={{ label: '교우회 소식', href: news }}>동문의 경조사와 채용공고, 사업과 성과 소식을 전합니다.</PageIntro>
+  <PageIntro title="동문 소식" parent={{ label: '교우회 소식', href: news }}>동문의 경조사와 채용공고, 사업과 강연 활동, 기고문을 전합니다.</PageIntro>
 
   <div class="wrap page">
-    {categories.map((c) => (
-      <section id={c.id}>
-        <h2>{c.name}</h2>
-        <AlumniNewsList items={alumniNews.filter((n) => n.category === c.id)} />
+    <AlumniNav />
+    {latest.map(({ id, name, view, List, items }) => (
+      <section id={id}>
+        <h2>{name}</h2>
+        <div>
+          <List items={items.slice(0, view === 'gallery' ? 6 : 5)} />
+          {items.length > 0 && <p class="more"><a href={`${news}alumni/${id}/`}>{name} 전체 보기</a></p>}
+        </div>
       </section>
     ))}
     <section id="submit">
       <h2>소식 보내기</h2>
       <dl class="rows">
         <div><dt>소식 분야</dt><dd><ul>{categories.map((c) => <li><strong>{c.name}</strong>: {c.summary}</li>)}</ul></dd></div>
-        <div><dt>보내실 내용</dt><dd>이름, 전공, 입학년도, 소식 내용, 관련 주소(모바일 청첩장·부고, 채용 페이지, 기사 등). 경조사는 예식 또는 발인 일시 포함</dd></div>
-        <div><dt>게재 기준</dt><dd>누구나 볼 수 있는 페이지이므로 본인(부고는 유족)이 공개에 동의한 소식만 게재합니다. 개인 연락처와 계좌번호는 싣지 않습니다. 경조사 링크는 예식 또는 발인 72시간 뒤에 삭제합니다.</dd></div>
+        <div><dt>보내실 내용</dt><dd>이름, 전공, 입학년도, 소식 내용, 관련 주소(모바일 청첩장·부고, 채용 페이지, 기사 등). 경조사는 예식 또는 발인 일시, 채용공고는 고용 형태와 마감일 포함. 강연·콘텐츠는 유튜브, 인스타그램, 링크드인, 페이스북 주소를 보내 주시면 대표 이미지를 함께 게재</dd></div>
+        <div><dt>게재 기준</dt><dd>누구나 볼 수 있는 페이지이므로 본인(부고는 유족)이 공개에 동의한 소식만 게재합니다. 개인 연락처와 계좌번호는 싣지 않습니다. 경조사 링크는 예식 또는 발인 72시간 뒤, 글은 30일 뒤에 삭제하며 채용공고는 마감일이 지나면 삭제합니다.</dd></div>
         <div><dt>보내실 곳</dt><dd><ContactEmail /></dd></div>
       </dl>
     </section>
@@ -36,6 +43,7 @@ const news = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/`;
   .page { padding-block: var(--space-3) var(--space-5); }
   section { padding-block: var(--space-4); }
   section + section { border-top: 1px solid var(--line); }
+  .more a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.5rem; }
   dd ul { padding-left: 1.25rem; list-style: disc; }
   dd li::marker { color: var(--purple); }
   dd strong { font-weight: 600; }

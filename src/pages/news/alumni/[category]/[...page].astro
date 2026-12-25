@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Base from '../../../../layouts/Base.astro';
+import AlumniBoard from '../../../../components/AlumniBoard.astro';
+import AlumniGallery from '../../../../components/AlumniGallery.astro';
+import AlumniNav from '../../../../components/AlumniNav.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import { alumniNews, categories, type AlumniNews, type Category } from '../../../../data/alumni';
+
+/** 게시판은 20건, 갤러리는 12건씩 나눕니다. */
+export const getStaticPaths = (({ paginate }) =>
+  categories.flatMap((c) => paginate(alumniNews.filter((n) => n.category === c.id), {
+    params: { category: c.id },
+    props: { current: c },
+    pageSize: c.view === 'gallery' ? 12 : 20,
+  }))) satisfies GetStaticPaths;
+
+interface Props { page: Page<AlumniNews>; current: Category }
+const { page, current } = Astro.props;
+const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/alumni/`;
+const href = (n: number) => `${root}${current.id}/${n === 1 ? '' : `${n}/`}`;
+const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
+---
+<Base
+  title={`${current.name}${page.currentPage > 1 ? ` ${page.currentPage}쪽` : ''} | 동문 소식 | 칭화대학 한국교우회`}
+  description={`칭화대학 한국교우회 동문 소식의 ${current.name}. ${current.summary}`}
+>
+  <PageIntro title={current.name} parent={{ label: '동문 소식', href: root }}>{current.summary}</PageIntro>
+  <div class="wrap page">
+    <AlumniNav current={current.id} />
+    <List items={page.data} />
+    {page.lastPage > 1 && (
+      <nav class="pages" aria-label="쪽 번호">
+        <ul>
+          {Array.from({ length: page.lastPage }, (_, i) => i + 1).map((n) => (
+            <li><a href={href(n)} aria-label={`${n}쪽`} aria-current={n === page.currentPage ? 'page' : undefined}>{n}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</Base>
+
+<style>
+  .page { display: grid; gap: var(--space-3); padding-block: var(--space-3) var(--space-5); }
+  .pages ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+  .pages a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; text-decoration: none; border-radius: var(--radius); }
+  .pages a:hover { background: var(--purple-tint); }
+  .pages a[aria-current] { color: #fff; background: var(--purple); }
+</style>

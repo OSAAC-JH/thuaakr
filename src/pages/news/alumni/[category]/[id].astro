@@ -1,0 +1,51 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import AlumniThumb from '../../../../components/AlumniThumb.astro';
+import Ext from '../../../../components/Ext.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import { alumniNews, categories, keyInfo, linkExpiry, type AlumniNews } from '../../../../data/alumni';
+import { dot } from '../../../../data/events';
+import { thumbnail } from '../../../../data/thumbnail';
+
+export const getStaticPaths = () => alumniNews.map((n) => ({ params: { category: n.category, id: n.id }, props: { item: n } }));
+
+interface Props { item: AlumniNews }
+const { item } = Astro.props;
+const current = categories.find((c) => c.id === item.category)!;
+const list = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/alumni/${current.id}/`;
+const info = keyInfo(item);
+// 기한이 지난 링크는 빌드할 때 빼고, 빌드한 뒤에 기한이 지난 링크는 아래 스크립트가 지웁니다.
+const until = linkExpiry(item);
+const links = until && Date.now() >= until ? [] : item.links ?? [];
+---
+<Base title={`${item.title} | 동문 소식 | 칭화대학 한국교우회`} description={item.summary ?? `${current.name}: ${item.title}`}>
+  <PageIntro title={item.title} parent={{ label: current.name, href: list }}>게재일 <time datetime={item.date}>{dot(item.date)}</time></PageIntro>
+  <article class="wrap page">
+    {await thumbnail(item) && <AlumniThumb item={item} />}
+    {(info.length > 0 || item.details) && (
+      <ul class="info">
+        {info.map((text) => <li>{text}</li>)}
+        {item.details?.map((d) => <li>{d.label}: {d.value}</li>)}
+      </ul>
+    )}
+    {item.summary && <p>{item.summary}</p>}
+    {item.paragraphs?.map((text) => <p>{text}</p>)}
+    {links.length > 0 && <ul data-until={until}>{links.map((l) => <li><Ext href={l.url} lang={l.lang}>{l.label}</Ext></li>)}</ul>}
+    <p class="back"><a href={list}>{current.name} 목록</a></p>
+  </article>
+</Base>
+
+<script>
+  for (const links of document.querySelectorAll<HTMLElement>('ul[data-until]')) {
+    if (Date.now() >= Number(links.dataset.until)) links.remove();
+  }
+</script>
+
+<style>
+  .page { padding-block: var(--space-4) var(--space-5); }
+  .page > :global(*) { max-width: var(--width-text); }
+  .page > :global(* + *) { margin-top: var(--space-2); }
+  .info { padding-block: 1rem; border-block: 1px solid var(--line); }
+  li :global(a), .back a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .page > .back { margin-top: var(--space-4); }
+</style>

@@ -1,0 +1,47 @@
+---
+import { keyInfo, postExpiry, type AlumniNews } from '../data/alumni';
+import { dot } from '../data/events';
+interface Props { items: AlumniNews[] }
+const { items } = Astro.props;
+const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/alumni/`;
+---
+{items.length > 0 ? (
+  <table>
+    <thead><tr><th scope="col">제목</th><th scope="col">게재일</th></tr></thead>
+    <tbody>
+      {items.map((n) => (
+        <tr data-until={postExpiry(n)}>
+          <td>
+            <a href={`${root}${n.category}/${n.id}/`}>{n.title}</a>
+            <p class="info small muted">{keyInfo(n).map((text) => <span>{text}</span>)}</p>
+          </td>
+          <td><time datetime={n.date}>{dot(n.date)}</time></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+) : (
+  <p class="muted">등록된 글이 없습니다.</p>
+)}
+
+<script>
+  // 빌드한 뒤에 기한이 지난 글을 목록에서 뺍니다.
+  for (const row of document.querySelectorAll<HTMLElement>('tr[data-until]')) {
+    if (Date.now() >= Number(row.dataset.until)) row.remove();
+  }
+</script>
+
+<style>
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  tr { position: relative; border-bottom: 1px solid var(--line); }
+  thead tr { border-top: 2px solid var(--purple); }
+  th { padding-block: 0.75rem; color: var(--ink-muted); font-size: var(--text-small); font-weight: 400; }
+  td { padding-block: 0.875rem; vertical-align: top; }
+  :is(th, td):last-child { width: 1%; padding-left: 1rem; white-space: nowrap; }
+  td time { color: var(--ink-muted); font-size: var(--text-small); }
+  a { font-weight: 500; color: var(--ink); text-decoration: none; }
+  /* 제목 링크의 누르는 영역을 줄 전체로 넓힙니다. */
+  a::after { content: ''; position: absolute; inset: 0; }
+  a:hover { color: var(--purple); text-decoration: underline; }
+  .info { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+</style>

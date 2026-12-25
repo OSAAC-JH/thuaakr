@@ -1,5 +1,5 @@
 # main에 올리면 GitHub Pages 시험판을 자동으로 갱신합니다.
-# 매일 새벽에도 다시 빌드해 기한이 지난 경조사 링크를 페이지에서 뺍니다.
+# 매일 새벽에도 다시 빌드해 기한이 지난 경조사와 채용공고를 페이지에서 뺍니다.
 name: Pages
 
 on:
@@ -31,6 +31,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # 동문 소식 썸네일. 서비스가 접속을 막으면 전에 받은 이미지를 씁니다.
+      - uses: actions/cache@v6
+        with:
+          path: .cache/thumbs
+          key: thumbs-${{ github.run_id }}
+          restore-keys: thumbs-
       - run: npm run build
         env:
           SITE_URL: https://osaac-jh.github.io

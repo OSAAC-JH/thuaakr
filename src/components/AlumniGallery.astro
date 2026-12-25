@@ -1,0 +1,34 @@
+---
+import type { AlumniNews } from '../data/alumni';
+import { dot } from '../data/events';
+import AlumniThumb from './AlumniThumb.astro';
+interface Props { items: AlumniNews[] }
+const { items } = Astro.props;
+const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/alumni/`;
+---
+{items.length > 0 ? (
+  <ul>
+    {items.map((n) => (
+      <li>
+        <AlumniThumb item={n} />
+        <h3><a href={`${root}${n.category}/${n.id}/`}>{n.title}</a></h3>
+        <time class="small muted" datetime={n.date}>{dot(n.date)}</time>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="muted">등록된 글이 없습니다.</p>
+)}
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-2); }
+  li { position: relative; }
+  h3 { margin-top: 0.75rem; font-size: 1rem; }
+  a { color: var(--ink); text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  a:hover { color: var(--purple); text-decoration: underline; }
+  @media (width >= 48rem) {
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+    h3 { font-size: var(--text-body); }
+  }
+</style>
