@@ -2,16 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import ContactEmail from '../../components/ContactEmail.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import { board, contact, greeting, history, officers, officersAsOf, president, secretariat } from '../../data/about';
+import { board, contact, greeting, history, officers, officersAsOf, president, secretariat, sections } from '../../data/about';
 
-const sections = [
-  ['greeting', '회장 인사말'],
-  ['purpose', '설립 목적'],
-  ['history', '연혁'],
-  ['organization', '조직도'],
-  ['bylaws', '회칙'],
-  ['contact', '연락처'],
-];
 const pending = '준비 중';
 const [advisors, deputies] = [officers.filter((o) => o.advisory), officers.filter((o) => !o.advisory)];
 const branch = [...deputies, { role: '사무국', name: `${secretariat.length}명`, advisory: false }, ...advisors];

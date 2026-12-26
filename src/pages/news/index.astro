@@ -14,7 +14,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <PageIntro title="교우회 소식">총회와 모임, 모집 등 교우회 공지사항과 동문 소식을 안내합니다.</PageIntro>
 
   <div class="wrap page">
-    <section>
+    <section id="notices">
       <h2>공지사항</h2>
       {notices.length > 0 ? (
         <table>

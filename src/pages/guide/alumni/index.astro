@@ -3,14 +3,10 @@ import Base from '../../../layouts/Base.astro';
 import Ext from '../../../components/Ext.astro';
 import GuideBody from '../../../components/GuideBody.astro';
 import PageIntro from '../../../components/PageIntro.astro';
+import { guides } from '../../../data/guide';
 
 const guide = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}guide/`;
-const sections = [
-  ['certificate', '성적표·증명서 발급'],
-  ['lost', '졸업·학위증서 분실'],
-  ['card', '전자 동문카드'],
-  ['email', '동문 이메일'],
-];
+const { sections } = guides.find((g) => g.path === 'alumni/')!;
 ---
 <Base
   title="졸업생 실무 안내: 칭화대 증명서 발급, 동문카드 | 칭화대학 한국교우회"

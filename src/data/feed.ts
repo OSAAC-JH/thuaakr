@@ -29,9 +29,6 @@ export const sectionOf = (item: FeedItem) => sections.find((s) => inSection(item
 
 export const feed: FeedItem[] = [...(raw as FeedItem[])].sort((a, b) => b.date.localeCompare(a.date));
 
-/** 홈에 표시할 분류별 최신 글 1건 */
-export const highlights = feed.filter((item, i) => feed.findIndex((other) => sectionOf(other) === sectionOf(item)) === i);
-
 export const shortcuts = [
   ['학사일정', 'https://www.tsinghua.edu.cn/zjqh/syxx/qhxl.htm'],
   ['캠퍼스 방문', 'https://www.tsinghua.edu.cn/fk.htm'],

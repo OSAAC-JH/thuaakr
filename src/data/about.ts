@@ -2,6 +2,17 @@
  * 교우회 소개 페이지의 내용입니다. 값이 비어 있으면 화면에 '준비 중'으로 나옵니다.
  * 이 저장소는 공개되어 있으니, 본인이 공개에 동의한 이름과 연락처만 넣으세요.
  */
+
+/** 교우회 소개 페이지의 목차. id는 본문 section의 id와 같아야 합니다. */
+export const sections = [
+  ['greeting', '회장 인사말'],
+  ['purpose', '설립 목적'],
+  ['history', '연혁'],
+  ['organization', '조직도'],
+  ['bylaws', '회칙'],
+  ['contact', '연락처'],
+];
+
 export const greeting = {
   /** 문단마다 한 항목 */
   paragraphs: [] as string[],

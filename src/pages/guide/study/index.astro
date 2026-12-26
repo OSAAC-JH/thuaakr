@@ -3,19 +3,13 @@ import Base from '../../../layouts/Base.astro';
 import Ext from '../../../components/Ext.astro';
 import GuideBody from '../../../components/GuideBody.astro';
 import PageIntro from '../../../components/PageIntro.astro';
+import { guides } from '../../../data/guide';
 
 const guide = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}guide/`;
 const ug = 'https://international.join-tsinghua.edu.cn/';
 const grad = 'https://yz.tsinghua.edu.cn/info/1015/3252.htm';
 const catalog = 'https://yzbm.tsinghua.edu.cn/publish/s05/s0503/list';
-const sections = [
-  ['nationality', '국적 요건'],
-  ['undergraduate', '학부 지원'],
-  ['graduate', '대학원 지원'],
-  ['cost', '학비와 생활 비용'],
-  ['scholarship', '장학금'],
-  ['inquiry', '문의처'],
-];
+const { sections } = guides.find((g) => g.path === 'study/')!;
 ---
 <Base
   title="한국인 유학 가이드: 칭화대 학부·대학원 지원 | 칭화대학 한국교우회"
