@@ -42,5 +42,7 @@ time { font-variant-numeric: tabular-nums; }
 /* 왼쪽에 날짜·항목, 오른쪽에 내용을 두는 목록 */
 .rows > * { display: grid; gap: 0.25rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
 .rows > :last-child { border-bottom: 1px solid var(--line); }
+/* 구역의 마지막 목록은 구역 구분선과 겹치지 않게 끝 선을 뺍니다. */
+section > .rows:last-child > :last-child { padding-bottom: 0; border-bottom: 0; }
 .rows dt { color: var(--purple); font-weight: 600; }
 @media (width >= 48rem) { .rows > * { grid-template-columns: 9rem minmax(0, 1fr); } }
