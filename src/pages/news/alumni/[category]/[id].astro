@@ -36,6 +36,16 @@ const links = until && Date.now() >= until ? [] : item.links ?? [];
 </Base>
 
 <script>
+  // 목록에서 들어온 글이면 '목록' 링크도 뒤로 가기로 처리해 읽던 위치로 돌아갑니다.
+  const back = document.querySelector<HTMLAnchorElement>('.back a');
+  back?.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !document.referrer) return;
+    const from = new URL(document.referrer);
+    const list = new URL(back.href);
+    if (from.origin !== list.origin || !from.pathname.startsWith(list.pathname) || !/^(\d+\/)?$/.test(from.pathname.slice(list.pathname.length))) return;
+    event.preventDefault();
+    history.back();
+  });
   for (const links of document.querySelectorAll<HTMLElement>('ul[data-until]')) {
     if (Date.now() >= Number(links.dataset.until)) links.remove();
   }

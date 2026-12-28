@@ -13,7 +13,7 @@ const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/alumni/`;
         <tr data-until={postExpiry(n)}>
           <td>
             <a href={`${root}${n.category}/${n.id}/`}>{n.title}</a>
-            <p class="info small muted">{keyInfo(n).map((text) => <span>{text}</span>)}</p>
+            <p class="info small muted">{keyInfo(n).map((text) => <span>{text}</span>)}<span class="date">게재일 <time datetime={n.date}>{dot(n.date)}</time></span></p>
           </td>
           <td><time datetime={n.date}>{dot(n.date)}</time></td>
         </tr>
@@ -44,4 +44,11 @@ const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/alumni/`;
   a::after { content: ''; position: absolute; inset: 0; }
   a:hover { color: var(--purple); text-decoration: underline; }
   .info { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .date { display: none; }
+  /* 좁은 화면에서는 날짜를 제목 아래로 내려 제목 공간을 확보합니다. */
+  @media (width < 48rem) {
+    table { border-top: 2px solid var(--purple); }
+    thead, td:last-child { display: none; }
+    .date { display: inline; }
+  }
 </style>

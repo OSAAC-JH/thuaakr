@@ -50,13 +50,20 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
   if (pages && body && status) {
     const rest = [...pages.querySelectorAll<HTMLAnchorElement>('a:not([aria-current])')].map((a) => a.href);
     let busy = false;
+    let loaded = 0;
+    // 글을 읽고 돌아오면 이어 붙였던 쪽까지 다시 불러와 읽던 위치로 이동합니다.
+    const key = `board:${location.pathname}`;
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const saved = entry?.type === 'navigate' ? null : JSON.parse(sessionStorage.getItem(key) ?? 'null') as { loaded: number; y: number } | null;
+    const wanted = saved?.loaded ?? 0;
+    addEventListener('pagehide', () => sessionStorage.setItem(key, JSON.stringify({ loaded, y: scrollY })));
     pages.classList.add('waiting');
     const near = () => pages.getBoundingClientRect().top < innerHeight + 300;
     const load = async () => {
       if (busy) return;
       busy = true;
       try {
-        while (rest.length > 0 && near()) {
+        while (rest.length > 0 && (loaded < wanted || near())) {
           status.textContent = '불러오는 중';
           const res = await fetch(rest[0]);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -65,6 +72,7 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
             if (!(Date.now() >= Number(row.dataset.until ?? Infinity))) body.append(document.adoptNode(row));
           }
           rest.shift();
+          loaded += 1;
           status.textContent = `${body.children.length}건 표시`;
         }
         if (rest.length === 0) {
@@ -81,6 +89,12 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
     };
     const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) load(); }, { rootMargin: '300px' });
     observer.observe(pages);
+    if (saved && wanted > 0) {
+      // 불러오는 동안 직접 스크롤했다면 위치를 옮기지 않습니다.
+      let moved = false;
+      for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+      load().then(() => { if (!moved) scrollTo({ top: saved.y, behavior: 'instant' }); });
+    }
   }
 </script>
 

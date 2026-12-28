@@ -22,7 +22,7 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           <tbody>
             {notices.map((n) => (
               <tr>
-                <td><button type="button" popovertarget={n.id} aria-haspopup="dialog">{n.title}</button></td>
+                <td><button type="button" popovertarget={n.id} aria-haspopup="dialog">{n.title}</button><p class="date small muted">작성일 <time datetime={n.date}>{dot(n.date)}</time></p></td>
                 <td><time datetime={n.date}>{dot(n.date)}</time></td>
               </tr>
             ))}
@@ -63,20 +63,28 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 <script>
   // 열린 공지를 주소(/news/#id)에 남겨 공유할 수 있게 하고, 그 주소로 들어오면 바로 엽니다.
+  // 목록에서 연 공지는 방문 기록에 남겨 뒤로 가기를 누르면 공지만 닫습니다.
   const items = [...document.querySelectorAll<HTMLElement>('.notice')];
-  const openFromHash = () => {
-    const target = items.find((n) => `#${n.id}` === location.hash);
-    if (target && !target.matches(':popover-open')) target.showPopover();
+  const syncWithHash = () => {
+    for (const n of items) {
+      const open = n.matches(':popover-open');
+      if (`#${n.id}` === location.hash) { if (!open) n.showPopover(); }
+      else if (open) n.hidePopover();
+    }
   };
   for (const n of items) {
     n.addEventListener('toggle', (event) => {
       const opened = (event as ToggleEvent).newState === 'open';
-      if (opened) history.replaceState(null, '', `#${n.id}`);
-      else if (location.hash === `#${n.id}`) history.replaceState(null, '', location.pathname + location.search);
+      const current = location.hash === `#${n.id}`;
+      if (opened && !current) history.pushState({ notice: n.id }, '', `#${n.id}`);
+      else if (!opened && current) {
+        if (history.state?.notice === n.id) history.back();
+        else history.replaceState(null, '', location.pathname + location.search);
+      }
     });
   }
-  window.addEventListener('hashchange', openFromHash);
-  openFromHash();
+  window.addEventListener('popstate', syncWithHash);
+  syncWithHash();
 </script>
 
 <style>
@@ -93,6 +101,19 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   td time { color: var(--ink-muted); font-size: var(--text-small); }
   td button { width: 100%; min-height: 3.5rem; padding: 0.75rem 0; font: inherit; font-weight: 500; line-height: 1.5; color: var(--ink); text-align: left; word-break: inherit; background: none; border: 0; cursor: pointer; }
   td button:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .date { display: none; }
+  /* 좁은 화면에서는 날짜를 제목 아래로 내려 제목 공간을 확보합니다. */
+  @media (width < 48rem) {
+    table { border-top: 2px solid var(--purple); }
+    thead, td:last-child { display: none; }
+    tbody tr { position: relative; }
+    td button { min-height: 0; padding-block: 0.875rem 0; }
+    td button::after { content: ''; position: absolute; inset: 0; }
+    td button:focus-visible { outline: none; }
+    td button:focus-visible::after { outline: 3px solid var(--magenta); }
+    .date { display: block; padding-bottom: 0.875rem; }
+  }
 
   .notice { width: min(100% - 2.5rem, 42rem); max-height: calc(100dvh - 4rem); margin: auto; padding: var(--space-3); overflow: auto; overscroll-behavior: contain; color: var(--ink); background: var(--paper); border: 0; border-radius: var(--radius); }
   /* 바깥을 눌러 닫을 때 뒤에 있는 링크가 함께 눌리지 않게 합니다. */
