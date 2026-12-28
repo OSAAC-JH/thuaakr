@@ -11,6 +11,7 @@
 | [docs/handoff.md](docs/handoff.md) | 진행 상황, 결정 사항, 남은 일 |
 | [docs/checklist.md](docs/checklist.md) | 사용자와 교우회가 확인할 항목. 새 항목이 생기거나 답을 받으면 갱신 |
 | [docs/outline.md](docs/outline.md) | 메뉴, 디자인, 문구 원칙 |
+| [docs/design-guide.md](docs/design-guide.md) | 화면별 UI/UX 판단 기준과 검증 항목. 색상·글꼴 견본은 `resources/design-guide.html` |
 | [docs/sitemap.md](docs/sitemap.md) | 세부 메뉴와 단계, 모교소식 피드 연결 |
 | [docs/geo.md](docs/geo.md) | AI 검색 노출 방침, 공식 명칭 |
 | [docs/api.md](docs/api.md) | AI 비서 연동 API 규칙 초안 (3단계) |
@@ -55,6 +56,7 @@
 
 ## 디자인
 
+- UI/UX 작업은 [화면 설계와 검토](docs/design-guide.md)를 참고합니다.
 - 색상과 간격은 `resources/tokens.css`의 변수를 사용합니다.
 - 카드 나열, 그라데이션, 이모지, 과한 애니메이션을 쓰지 않습니다. 동문 소식의 사업·성과, 강연·콘텐츠 갤러리만 예외입니다.
 - 로고의 모양과 색을 바꾸지 않습니다.
