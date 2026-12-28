@@ -24,12 +24,16 @@ const forum = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}events/forum/`;
                 <h3>{e.url ? <a href={e.url} target="_blank" rel="noopener">{e.title}<span class="sr-only"> (새 창)</span></a> : e.title}</h3>
                 <p class="muted">{e.place}</p>
                 {e.note && <p>{e.note}</p>}
+                {e.apply && <p><a class="go" href={e.apply} target="_blank" rel="noopener">참가 신청<span class="sr-only">: {e.title} (새 창)</span></a></p>}
               </div>
             </li>
           ))}
         </ol>
       ) : (
-        <p class="muted">예정된 행사가 없습니다. 일정이 확정되면 안내해 드리겠습니다.</p>
+        <div>
+          <p class="muted">예정된 행사가 없습니다. 일정이 확정되면 안내해 드리겠습니다.</p>
+          <p><a class="go" href="#past">지난 행사 보기</a></p>
+        </div>
       )}
     </section>
 

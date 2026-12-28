@@ -5,7 +5,10 @@ export interface UpcomingEvent {
   title: string;
   place: string;
   note?: string;
+  /** 행사 안내 페이지 주소 */
   url?: string;
+  /** 참가 신청 페이지 주소. 적으면 '참가 신청' 링크를 표시합니다. */
+  apply?: string;
 }
 export const upcoming: UpcomingEvent[] = [];
 

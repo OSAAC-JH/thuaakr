@@ -28,6 +28,7 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
   <PageIntro title={current.name} parent={{ label: '동문 소식', href: root }}>{current.summary}</PageIntro>
   <div class="wrap page">
     <AlumniNav current={current.id} />
+    <h2 class="sr-only">{current.name} 글 목록</h2>
     <List items={page.data} />
     {page.lastPage > 1 && (
       <nav class="pages" aria-label="쪽 번호" data-endless={(current.view === 'board' && page.currentPage === 1) || undefined}>
@@ -39,15 +40,17 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
       </nav>
     )}
     <p class="status small muted" role="status"></p>
+    <button type="button" class="retry" hidden>다시 시도</button>
   </div>
 </Base>
 
 <script>
-  // 쪽 번호가 화면에 가까워지면 다음 쪽의 글을 이어 붙입니다. 불러오지 못하면 쪽 번호를 그대로 둡니다.
+  // 쪽 번호가 화면에 가까워지면 다음 쪽의 글을 이어 붙입니다. 불러오지 못하면 '다시 시도' 버튼과 쪽 번호를 표시합니다.
   const pages = document.querySelector<HTMLElement>('.pages[data-endless]');
   const body = document.querySelector('main tbody');
   const status = document.querySelector('.status');
-  if (pages && body && status) {
+  const retry = document.querySelector<HTMLButtonElement>('.retry');
+  if (pages && body && status && retry) {
     const rest = [...pages.querySelectorAll<HTMLAnchorElement>('a:not([aria-current])')].map((a) => a.href);
     let busy = false;
     let loaded = 0;
@@ -75,6 +78,8 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
           loaded += 1;
           status.textContent = `${body.children.length}건 표시`;
         }
+        retry.hidden = true;
+        pages.classList.add('waiting');
         if (rest.length === 0) {
           observer.disconnect();
           pages.remove();
@@ -83,12 +88,21 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
       } catch {
         observer.disconnect();
         pages.classList.remove('waiting');
-        status.textContent = '다음 글을 불러오지 못했습니다. 쪽 번호를 눌러 주시기 바랍니다.';
+        retry.hidden = false;
+        status.textContent = '다음 글을 불러오지 못했습니다. 다시 시도하거나 쪽 번호를 눌러 주시기 바랍니다.';
       }
       busy = false;
     };
     const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) load(); }, { rootMargin: '300px' });
     observer.observe(pages);
+    retry.addEventListener('click', async () => {
+      const count = body.children.length;
+      await load();
+      if (!retry.hidden) return;
+      // 버튼이 사라지므로 새로 이어 붙인 첫 글로 초점을 옮깁니다.
+      body.children[count]?.querySelector('a')?.focus({ preventScroll: true });
+      if (rest.length > 0) observer.observe(pages);
+    });
     if (saved && wanted > 0) {
       // 불러오는 동안 직접 스크롤했다면 위치를 옮기지 않습니다.
       let moved = false;
@@ -102,6 +116,8 @@ const List = current.view === 'gallery' ? AlumniGallery : AlumniBoard;
   .page { display: grid; gap: var(--space-3); padding-block: var(--space-3) var(--space-5); }
   .waiting { visibility: hidden; }
   .status { text-align: center; }
+  .retry { justify-self: center; min-height: 2.75rem; padding: 0 1.5rem; font: inherit; font-weight: 500; color: var(--purple); background: none; border: 1px solid var(--purple); border-radius: var(--radius); cursor: pointer; }
+  .retry:hover { background: var(--purple-tint); }
   .pages ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
   .pages a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; text-decoration: none; border-radius: var(--radius); }
   .pages a:hover { background: var(--purple-tint); }
