@@ -14,6 +14,7 @@
 | [docs/design-guide.md](docs/design-guide.md) | 화면별 UI/UX 판단 기준과 검증 항목. 색상·글꼴 견본은 `resources/design-guide.html` |
 | [docs/sitemap.md](docs/sitemap.md) | 세부 메뉴와 단계, 모교소식 피드 연결 |
 | [docs/geo.md](docs/geo.md) | AI 검색 노출 방침, 공식 명칭 |
+| [docs/content-db.md](docs/content-db.md) | 콘텐츠 DB 설계 초안. 표 정의는 `db/content.sql` |
 | [docs/api.md](docs/api.md) | AI 비서 연동 API 규칙 초안 (3단계) |
 | [docs/signup.md](docs/signup.md) | 가입 절차, 중복 가입 방지, 게시 규칙 초안 (3단계) |
 | [docs/tech.md](docs/tech.md) | 기술 선택, 지원 환경, 호스팅 이전 |
