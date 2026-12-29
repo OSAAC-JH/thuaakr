@@ -1,9 +1,12 @@
 ---
 /** 가이드 글의 공통 틀: 목차, 본문, 확인 날짜. sections의 id는 본문 section의 id와 같아야 합니다. */
-import { checked } from '../data/guide';
+import { checked as guideChecked } from '../data/guide';
 import { dot } from '../data/events';
-interface Props { label: string; sections: string[][] }
-const { label, sections } = Astro.props;
+interface Props { label: string; sections: string[][]; /** 원문 확인 날짜가 다른 글과 다를 때만 적습니다. */ checked?: string; note?: string }
+const {
+  label, sections, checked = guideChecked,
+  note = '칭화대학 공식 자료를 확인해 교우회에서 작성했습니다. 내용이 바뀔 수 있으니 신청 전에 원문을 확인하시기 바랍니다.',
+} = Astro.props;
 ---
 <div class="wrap guide">
   <nav id="toc" aria-label={`${label} 목차`}>
@@ -13,7 +16,7 @@ const { label, sections } = Astro.props;
   </nav>
   <div>
     <slot />
-    <p class="small muted checked"><time datetime={checked}>{dot(checked)}</time> 칭화대학 공식 자료를 확인해 교우회에서 작성했습니다. 내용이 바뀔 수 있으니 신청 전에 원문을 확인하시기 바랍니다.</p>
+    <p class="small muted checked"><time datetime={checked}>{dot(checked)}</time> {note}</p>
     <a class="to-toc" href="#toc">목차로</a>
   </div>
 </div>

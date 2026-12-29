@@ -1,5 +1,25 @@
 [
   {
+    "id": "130175",
+    "category": "events",
+    "badge": "행사·포럼",
+    "date": "2026-12-28",
+    "title_ko": "2027년 국제학생·학자 신년 행사 개최",
+    "summary_ko": "12월 18일 신칭화학당에서 30여 개국 학생과 학자 300여 명이 공연과 준비에 참여",
+    "title_zh": "2027清华大学国际学生学者新年晚会举行",
+    "url": "https://www.tsinghua.edu.cn/info/1177/130175.htm"
+  },
+  {
+    "id": "130150",
+    "category": "campus",
+    "badge": "모교 뉴스",
+    "date": "2026-12-25",
+    "title_ko": "중국선박그룹과 전략적 협력 협약 체결",
+    "summary_ko": "인재 공동 양성, 연구 플랫폼 구축, 핵심 기술 공동 연구 추진(12월 24일)",
+    "title_zh": "清华大学与中船集团签署战略合作协议",
+    "url": "https://www.tsinghua.edu.cn/info/1177/130150.htm"
+  },
+  {
     "id": "130094",
     "category": "events",
     "badge": "행사·포럼",
@@ -78,6 +98,26 @@
     "summary_ko": "1993년 핵물리학자 펑환우의 자택에서 진행한 인터뷰 회고",
     "title_zh": "彭桓武访谈追记",
     "url": "https://www.tsinghua.org.cn/info/1951/43794.htm"
+  },
+  {
+    "id": "129916",
+    "category": "campus",
+    "badge": "모교 뉴스",
+    "date": "2026-12-14",
+    "title_ko": "리루밍 총장, 그리스·이탈리아 대학 방문",
+    "summary_ko": "11월 30일~12월 4일 아테네공과대, 아테네대 등을 찾아 교육·과학·문화 협력 논의",
+    "title_zh": "校长李路明率团访问希腊、意大利",
+    "url": "https://www.tsinghua.edu.cn/info/1177/129916.htm"
+  },
+  {
+    "id": "129901",
+    "category": "research",
+    "badge": "최신 연구",
+    "date": "2026-12-14",
+    "title_ko": "안정성을 높인 녹색 페로브스카이트 양자점 개발",
+    "summary_ko": "화학과 마둥신 연구팀 등, 이를 적용한 LED의 구동 안정성이 기존 소자보다 약 7배 향상",
+    "title_zh": "化学系马冬昕团队合作实现高稳定性的纯绿光钙钛矿量子点",
+    "url": "https://www.tsinghua.edu.cn/info/1175/129901.htm"
   },
   {
     "id": "43784",
@@ -222,6 +262,26 @@
     "summary_ko": "2027년 석사·박사 과정에 입학하는 국제학생의 학비 목록",
     "title_zh": "2027年国际研究生学费列表",
     "url": "https://yzbm.tsinghua.edu.cn/publish/s05/s0501/detail/bb745c8c-e817-4532-8cc1-70fa21bae1b5"
+  },
+  {
+    "id": "128018",
+    "category": "campus",
+    "badge": "모교 뉴스",
+    "date": "2026-09-02",
+    "title_ko": "추융 당서기 방한, 서울대와 교류 협정 갱신",
+    "summary_ko": "8월 31일 서울대, 포스코그룹, 포스텍 관계자와 협력을 논의하고 한국 교우 대표와 만남",
+    "title_zh": "校党委书记邱勇率团访问韩国",
+    "url": "https://www.tsinghua.edu.cn/info/1177/128018.htm"
+  },
+  {
+    "id": "126957",
+    "category": "campus",
+    "badge": "모교 뉴스",
+    "date": "2026-06-23",
+    "title_ko": "김민석 국무총리, 모교 칭화대 방문",
+    "summary_ko": "2007~2010년 법학원에서 공부한 교우. 한국 대학과의 교류 확대와 양국 청년 교류 희망",
+    "title_zh": "韩国国务总理金民锡访问清华大学",
+    "url": "https://www.tsinghua.edu.cn/info/1177/126957.htm"
   },
   {
     "id": "43134",

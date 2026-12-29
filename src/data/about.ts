@@ -72,11 +72,13 @@ export const membership = {
 
 /** 최신 항목을 맨 위에 적습니다. */
 export const history = [
-  { year: '2026', text: '추융 칭화대 당서기 방한, 한국 교우 대표와 간담', url: 'https://www.tsinghua.edu.cn/info/1177/128018.htm' },
+  { year: '2026', text: '추융 칭화대 당서기 방한, 한국 교우 대표와 만남', url: 'https://www.tsinghua.edu.cn/info/1177/128018.htm' },
   { year: '2025', text: '제7회 칭화 인사이트 포럼과 칭화인의 밤 개최', url: 'https://www.gametoc.co.kr/news/articleView.html?idxno=104722' },
+  { year: '2024', text: '제6회 칭화 인사이트 포럼과 칭화인의 밤 개최', url: 'https://news.nate.com/view/20241110n03459' },
   { year: '2022', text: '한중 수교 30주년 기념 주제로 제5회 칭화포럼 개최', url: 'https://www.tsinghua.org.cn/info/1013/37499.htm' },
   { year: '2022', text: '칭화교우총회 정식 등록', url: 'https://www.tsinghua.org.cn/info/4108/42253.htm' },
   { year: '2019', text: '서울에서 연례 모임 개최, 칭화교우총회 방문단 참석 (당시 연락 가능 교우 700여 명)', url: 'https://www.tsinghua.org.cn/info/1013/23879.htm' },
   { year: '2016', text: '교우 간 지식 공유와 교류를 위한 칭화포럼 시작', url: 'https://v.daum.net/v/20160525000220185' },
+  { year: '2007', text: '구빙린 칭화대 총장 방한, 서울에서 한국 교우와 간담', url: 'https://www.tsinghua.org.cn/info/1012/1598.htm' },
   { year: '1999', text: '베이징 한국인 유학생들의 자발적 모임으로 출발', url: 'https://www.tsinghua.org.cn/info/4108/42253.htm' },
 ];

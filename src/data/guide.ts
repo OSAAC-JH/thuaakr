@@ -27,4 +27,15 @@ export const guides = [
       ['email', '동문 이메일'],
     ],
   },
+  {
+    path: 'korea/',
+    title: '칭화대와 한국',
+    summary: '한국 정상급 인사의 방문, 대학 교류, 기업 협력, 한국 유학생과 교우',
+    sections: [
+      ['visits', '주요 방문'],
+      ['universities', '대학 교류'],
+      ['industry', '기업 협력'],
+      ['alumni', '한국 유학생과 교우'],
+    ],
+  },
 ];
