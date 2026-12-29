@@ -18,10 +18,10 @@ const { sections } = guides.find((g) => g.path === 'korea/')!;
     <section id="visits">
       <h2>주요 방문</h2>
       <dl class="rows">
-        <div><dt>2026.08.31</dt><dd>추융 칭화대 당서기 방한. 서울대, 포스코그룹, 포스텍 관계자와 회담하고 한국 교우 대표와 만남</dd></div>
-        <div><dt>2026.06.23</dt><dd>김민석 국무총리 칭화대 방문. 2007~2010년 칭화대 법학원에서 공부해 법학 석사학위를 받은 교우</dd></div>
-        <div><dt>2013.06.29</dt><dd>박근혜 대통령 칭화대 강연. 주제는 한중 신뢰와 앞으로의 20년</dd></div>
-        <div><dt>2007.09.23</dt><dd>구빙린 칭화대 총장, 서울 포스코센터에서 한국 교우와 간담</dd></div>
+        <div><dt>추융 칭화대 당서기 방한</dt><dd>2026년 8월 31일 서울대, 포스코그룹, 포스텍 관계자와 회담하고 한국 교우 대표와 만남</dd></div>
+        <div><dt>김민석 국무총리 모교 방문</dt><dd>2026년 6월 23일 칭화대를 찾아 추융 당서기와 회담. 2007~2010년 법학원에서 공부해 법학 석사학위를 받은 교우</dd></div>
+        <div><dt>박근혜 대통령 강연</dt><dd>2013년 6월 29일 칭화대에서 한중 신뢰와 앞으로의 20년을 주제로 강연</dd></div>
+        <div><dt>구빙린 칭화대 총장 방한</dt><dd>2007년 9월 23일 서울 포스코센터에서 한국 교우와 간담</dd></div>
       </dl>
       <p class="source">
         <Ext href="https://www.tsinghua.edu.cn/info/1177/128018.htm" lang="중국어">당서기 방한 (2026.09.02)</Ext>
@@ -77,3 +77,8 @@ const { sections } = guides.find((g) => g.path === 'korea/')!;
     </section>
   </GuideBody>
 </Base>
+
+<style>
+  /* 방문 제목이 한 줄에 들어가도록 제목 칸을 넓힙니다. */
+  @media (width >= 48rem) { .rows > * { grid-template-columns: 13rem minmax(0, 1fr); } }
+</style>
