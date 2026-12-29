@@ -20,9 +20,10 @@
 
 ## 다음 단계 (2026-12-29 결정)
 
-1. 콘텐츠 DB. 설계 초안 [content-db.md](content-db.md) 작성, 결정 대기([checklist.md](checklist.md)의 B11~B13)
-2. 콘텐츠 추가와 보완 ([checklist.md](checklist.md)의 A, C 항목)
-3. 회원 DB와 보안 체계 ([signup.md](signup.md), [api.md](api.md))
+1. 콘텐츠 추가와 보완 ([checklist.md](checklist.md)의 A, C 항목)
+2. 회원 DB와 보안 체계 ([signup.md](signup.md), [api.md](api.md))
+
+콘텐츠 DB는 2026-12-29에 보류. 콘텐츠는 지금처럼 `src/data/`에 등록하고, 설계 초안([content-db.md](content-db.md))은 보관
 
 ## 결정 사항
 
