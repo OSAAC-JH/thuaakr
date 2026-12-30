@@ -1,6 +1,6 @@
 # 인수인계
 
-기준일: 2026-12-29
+기준일: 2026-12-31
 
 - 시험판: https://osaac-jh.github.io/thuaakr/ (`main` 푸시 시 자동 배포, 검색 노출 차단)
 - 작업 규칙: [AGENTS.md](../AGENTS.md)
@@ -21,7 +21,7 @@
 ## 다음 단계 (2026-12-29 결정)
 
 1. 콘텐츠 추가와 보완 ([checklist.md](checklist.md)의 A, C 항목)
-2. 회원 DB와 보안 체계 ([signup.md](signup.md), [api.md](api.md))
+2. 회원 DB와 보안 체계. 2026-12-31에 설계 초안과 표 정의를 만들고 임시 DB에서 시험함 ([member-db.md](member-db.md), `db/members.sql`). B6, B14, B15, B16을 정한 뒤 구현하며, 실제 회원 정보는 외부 점검을 마친 뒤 수집
 
 콘텐츠 DB는 2026-12-29에 보류. 콘텐츠는 지금처럼 `src/data/`에 등록하고, 설계 초안([content-db.md](content-db.md))은 보관
 

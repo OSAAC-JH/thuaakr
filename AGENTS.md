@@ -17,6 +17,7 @@
 | [docs/content-db.md](docs/content-db.md) | 콘텐츠 DB 설계 초안. 표 정의는 `db/content.sql` |
 | [docs/api.md](docs/api.md) | AI 비서 연동 API 규칙 초안 (3단계) |
 | [docs/signup.md](docs/signup.md) | 가입 절차, 중복 가입 방지, 게시 규칙 초안 (3단계) |
+| [docs/member-db.md](docs/member-db.md) | 회원 DB, 암호화, 관리 권한, 파기 설계 초안. 표 정의는 `db/members.sql` |
 | [docs/security.md](docs/security.md) | 보안·개인정보 점검 항목, 호스팅·도메인 검토 |
 | [docs/tech.md](docs/tech.md) | 기술 선택, 지원 환경, 호스팅 이전 |
 | [resources/README.md](resources/README.md) | 색상·로고 출처와 사용 조건 |
