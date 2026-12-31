@@ -66,6 +66,31 @@
 - 도메인 이전 잠금, 계정 2단계 인증, 다른 호스팅으로 연결하는 DNS 설정 지원 여부
 - `.org` 연장 가격
 
+## 개발용 스킬과 플러그인
+
+Claude Code에 추가하는 스킬과 플러그인의 설치 기준입니다. 2027-01-01에 각 저장소의 설명을 확인했으며, 설치할 때 다시 확인합니다.
+
+### 설치 원칙
+
+- 외부 전송 기능(웹훅, 원격 서버 연결, 사용 기록 전송)은 끄고 설치. 끌 수 없으면 스킬 문서만 복사하거나 설치하지 않음
+- 설치 전에 자동 실행 코드(훅)와 외부 접속 주소를 읽고, 이상이 있으면 설치하지 않음
+- 이 프로젝트에만 설치(`--scope local`)하고, 설정 파일은 저장소에 올리지 않음
+- 업데이트하면 바뀐 코드와 외부 전송 설정을 다시 확인
+- 회원 정보, 비밀번호, 키를 스킬에 입력하지 않고 운영 DB와 AWS 운영 계정에 연결하지 않음
+
+Claude에 전달되는 대화와 코드는 이 설정으로 막을 수 없습니다. 실제 회원 정보는 개발 PC와 Claude 작업에 사용하지 않습니다.
+
+### 스킬별 설정
+
+| 이름 | 시점 | 외부 전송과 설정 |
+|---|---|---|
+| [ponytail](https://github.com/DietrichGebert/ponytail) | DB 검토, API 구현 | 웹훅 주소를 비워 두면 전송하지 않음. 작업 기록 저장(`ledger`)과 작업 이름 전송(`sendNames`)도 끔 |
+| [pg-aiguide](https://github.com/timescale/pg-aiguide) | DB 검토 | 플러그인은 외부 문서 서버에 연결되므로 설치하지 않고 `design-postgres-tables` 스킬 문서만 복사 |
+| [security-audit](https://github.com/cloudflare/security-audit-skill) | API 구현 | 의존성 점검(패키지 이름과 버전을 OSV에 전송)과 외부 소스 내려받기는 실행 전에 물으면 거절. 의존성은 `npm audit`과 GitHub 취약점 알림으로 확인 |
+| [security-guidance](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance) | API 구현 | `ENABLE_CODE_SECURITY_REVIEW=0`으로 코드를 모델에 보내는 자동 검토를 끔. PC에서 실행되는 위험 코드 경고와 커밋의 비밀 키 검사는 유지 |
+| [aws-core](https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-core) | AWS 구축 | 플러그인에 AWS 원격 서버 연결이 포함됨. 필요한 스킬 문서만 복사하고 AWS 로그인 정보는 연결하지 않음 |
+| [korean-law-mcp](https://github.com/chrisryugj/korean-law-mcp) | 처리방침 작성 | 플러그인은 개발자의 공개 서버를 거치므로 사용하지 않음. PC에 직접 설치해 법제처로 바로 조회. 법제처 인증키는 저장소에 올리지 않음 |
+
 ## 추천 순서
 
 1. 카페24에서 교우회 명의로 도메인 등록
