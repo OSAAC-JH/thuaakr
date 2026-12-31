@@ -225,13 +225,24 @@ begin
   return v;
 end $$;
 
--- 관리자: 역할이 있고, 임기 안이며, 15분 안에 패스키로 확인한 경우
+-- 패스키로 최근에 확인했는지 검사
+create function member.require_passkey(p_token member.hash, p_within interval) returns void
+language plpgsql set search_path = '' as $$
+begin
+  if not exists (select 1 from member.sessions where token_hash = p_token and strong_auth_at > now() - p_within) then
+    perform member.fail('패스키 확인이 필요합니다', '28000');
+  end if;
+end $$;
+
+-- 관리자: 역할이 있고, 임기 안이며, 패스키를 2개 이상 등록하고 최근에 패스키로 확인한 경우
+-- 확인 유효 시간은 15분. 권한 부여와 삭제를 맡는 개인정보 담당은 5분
 create function member.admin_actor(p_token member.hash, p_role text) returns uuid
 language plpgsql set search_path = '' as $$
 declare v uuid := member.active_actor(p_token);
 begin
-  if not exists (select 1 from member.sessions where token_hash = p_token and strong_auth_at > now() - interval '15 minutes') then
-    perform member.fail('패스키 확인이 필요합니다', '28000');
+  perform member.require_passkey(p_token, case when p_role = 'privacy' then interval '5 minutes' else interval '15 minutes' end);
+  if (select count(*) from member.passkeys where member_id = v) < 2 then
+    perform member.fail('예비 패스키를 등록해 주시기 바랍니다', '42501');
   end if;
   if not exists (
     select 1 from member.admin_roles where member_id = v and role = p_role and revoked_at is null
@@ -244,6 +255,15 @@ create function member.log(p_actor uuid, p_subject uuid, p_action text, p_reason
 language sql set search_path = '' as $$
   insert into member.access_log (actor_id, subject_id, action, reason, ip)
   values (p_actor, p_subject, p_action, p_reason, p_ip)
+$$;
+
+-- 관리자의 패스키 등록과 삭제만 기록. 일반 회원은 기록하지 않음
+create function member.log_passkey(p_member uuid, p_action text, p_ip inet) returns void
+language sql set search_path = '' as $$
+  insert into member.access_log (actor_id, subject_id, action, ip)
+  select p_member, p_member, p_action, p_ip
+  where exists (select 1 from member.admin_roles where member_id = p_member and revoked_at is null
+    and expires_on >= (now() at time zone 'Asia/Seoul')::date)
 $$;
 
 create function member.require_reason(p_reason text) returns void
@@ -395,7 +415,7 @@ begin
   insert into member.logins (member_id, provider, subject_hash) values (v, p_provider, p_subject);
 end $$;
 
--- 패스키 서명은 API 서버가 확인하고, 통과한 경우에만 호출. 토큰도 새 값으로 교체
+-- 패스키 서명과 사용자 확인(지문, 얼굴, PIN) 여부는 API 서버가 검사하고, 통과한 경우에만 호출. 토큰도 새 값으로 교체
 create function member_api.passkey_passed(p_token member.hash, p_new_token member.hash, p_credential bytea, p_count bigint) returns void
 language plpgsql security definer set search_path = '' as $$
 declare v uuid := member.active_actor(p_token);
@@ -415,14 +435,39 @@ begin
 end $$;
 
 -- 두 번째 패스키부터는 기존 패스키로 확인한 상태에서만 등록
-create function member_api.add_passkey(p_token member.hash, p_credential bytea, p_public_key bytea) returns void
+create function member_api.add_passkey(p_token member.hash, p_credential bytea, p_public_key bytea, p_ip inet) returns void
 language plpgsql security definer set search_path = '' as $$
 declare v uuid := member.active_actor(p_token);
 begin
-  if exists (select 1 from member.passkeys where member_id = v) and not exists (
-    select 1 from member.sessions where token_hash = p_token and strong_auth_at > now() - interval '15 minutes'
-  ) then perform member.fail('기존 패스키 확인이 필요합니다', '28000'); end if;
+  if exists (select 1 from member.passkeys where member_id = v) then
+    perform member.require_passkey(p_token, interval '5 minutes');
+  end if;
   insert into member.passkeys (credential_id, member_id, public_key) values (p_credential, v, p_public_key);
+  perform member.log_passkey(v, 'add_passkey', p_ip);
+end $$;
+
+create function member_api.my_passkeys(p_token member.hash) returns table (credential_id bytea, created_at timestamptz)
+language plpgsql security definer set search_path = '' as $$
+declare v uuid := member.active_actor(p_token);
+begin
+  return query select k.credential_id, k.created_at from member.passkeys k where k.member_id = v order by k.created_at;
+end $$;
+
+-- 잃어버린 기기의 패스키 삭제. 다른 기기로 모두 로그아웃하고, 관리자는 새 패스키를 등록할 때까지 관리 기능 중지
+-- 마지막 패스키는 지울 수 없음. 로그인 계정만 탈취한 사람이 새 패스키를 등록하는 일을 막음
+create function member_api.remove_passkey(p_token member.hash, p_credential bytea, p_ip inet) returns void
+language plpgsql security definer set search_path = '' as $$
+declare v uuid := member.active_actor(p_token);
+begin
+  perform member.require_passkey(p_token, interval '5 minutes');
+  perform 1 from member.members where id = v for update;
+  if (select count(*) from member.passkeys where member_id = v) < 2 then
+    perform member.fail('마지막 패스키는 지울 수 없습니다', '42501');
+  end if;
+  delete from member.passkeys where credential_id = p_credential and member_id = v;
+  if not found then perform member.fail('패스키를 확인할 수 없습니다', '28000'); end if;
+  delete from member.sessions where member_id = v and token_hash <> p_token;
+  perform member.log_passkey(v, 'remove_passkey', p_ip);
 end $$;
 
 -- ── 회원용 함수 (member_app 계정). 첫 인자는 항상 로그인 토큰의 해시 ──
@@ -635,15 +680,15 @@ begin
   perform member.log(v, p_member, 'set_dues', p_reason, p_ip);
 end $$;
 
--- 권한 부여는 개인정보 담당만 가능하고 본인에게는 줄 수 없음. 패스키를 등록한 회원만 대상
+-- 권한 부여는 개인정보 담당만 가능하고 본인에게는 줄 수 없음. 패스키를 2개 이상 등록한 회원만 대상
 create function member_api.admin_grant(p_token member.hash, p_member uuid, p_role text, p_expires date, p_reason text, p_ip inet) returns void
 language plpgsql security definer set search_path = '' as $$
 declare v uuid := member.admin_actor(p_token, 'privacy');
 begin
   perform member.require_reason(p_reason);
   if v = p_member then perform member.fail('본인에게는 권한을 줄 수 없습니다', '42501'); end if;
-  if not exists (select 1 from member.passkeys k join member.members m on m.id = k.member_id where m.id = p_member and m.status = 'active') then
-    perform member.fail('패스키를 등록한 회원에게만 권한을 줄 수 있습니다', '42501');
+  if (select count(*) from member.passkeys k join member.members m on m.id = k.member_id where m.id = p_member and m.status = 'active') < 2 then
+    perform member.fail('패스키를 2개 이상 등록한 회원에게만 권한을 줄 수 있습니다', '42501');
   end if;
   insert into member.admin_roles (member_id, role, granted_by, expires_on) values (p_member, p_role, v, p_expires);
   perform member.log(v, p_member, 'grant_' || p_role, p_reason, p_ip);
@@ -737,7 +782,8 @@ grant usage on schema member to member_login, member_app;
 
 grant execute on function
   member_api.hit, member_api.login, member_api.register, member_api.passkey,
-  member_api.passkey_passed, member_api.add_passkey, member_api.link_login to member_login;
+  member_api.passkey_passed, member_api.add_passkey, member_api.my_passkeys, member_api.remove_passkey,
+  member_api.link_login to member_login;
 grant execute on function member_api.purge to member_job;
 grant execute on function
   member_api.hit, member_api.logout, member_api.my_profile, member_api.update_contact, member_api.add_education, member_api.remove_education,
