@@ -32,19 +32,11 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <p class="muted">등록된 공지사항이 없습니다.</p>
       )}
     </section>
-    <section>
-      <h2>동문 소식</h2>
-      <div>
-        <p>동문의 경조사와 채용공고, 사업과 강연 활동, 기고문은 동문 소식 페이지에서 확인하실 수 있습니다.</p>
-        <p><a class="go" href={`${home}news/alumni/`}>동문 소식 보기</a></p>
-      </div>
-    </section>
-    <section>
-      <h2>행사 일정</h2>
-      <div>
-        <p>칭화포럼과 칭화인의 밤 등 행사 일정과 지난 행사 기록은 행사 페이지에서 확인하실 수 있습니다.</p>
-        <p><a class="go" href={`${home}events/`}>행사 보기</a></p>
-      </div>
+    <section class="more">
+      <p>
+        <a class="go" href={`${home}news/alumni/`}>동문 소식 보기</a>
+        <a class="go" href={`${home}events/`}>행사 일정 보기</a>
+      </p>
     </section>
   </div>
 
@@ -131,8 +123,11 @@ const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   @media (width >= 48rem) { .notice { padding: var(--space-4); } }
 
   .go { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .more p { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   @media (width >= 64rem) {
     section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-5); padding-block: var(--space-5); }
     section > h2 { margin: 0; }
+    .more { padding-block: var(--space-3); }
+    .more p { grid-column: 2; }
   }
 </style>

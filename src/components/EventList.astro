@@ -1,7 +1,8 @@
 ---
 import { dot, type PastEvent } from '../data/events';
-interface Props { events: PastEvent[] }
-const { events } = Astro.props;
+/** briefForums: 칭화포럼은 날짜와 행사명만 표시합니다. 자세한 내용은 칭화포럼 페이지에 있습니다. */
+interface Props { events: PastEvent[]; briefForums?: boolean }
+const { events, briefForums } = Astro.props;
 ---
 <ol class="rows">
   {events.map((e) => (
@@ -9,9 +10,13 @@ const { events } = Astro.props;
       <time datetime={e.date}>{dot(e.date)}</time>
       <div>
         <h3>{e.title}</h3>
-        {e.topic && <p>주제: {e.topic}</p>}
-        <p class="muted">{e.note}</p>
-        <p class="small">{e.place && <span class="muted">{e.place}</span>}<a href={e.source.url} target="_blank" rel="noopener">{e.source.name} 기사<span class="sr-only">: {e.title} ({e.source.lang && `${e.source.lang}, `}새 창)</span></a></p>
+        {!(briefForums && e.forum) && (
+          <>
+            {e.topic && <p>주제: {e.topic}</p>}
+            <p class="muted">{e.note}</p>
+            <p class="small">{e.place && <span class="muted">{e.place}</span>}<a href={e.source.url} target="_blank" rel="noopener">{e.source.name} 기사<span class="sr-only">: {e.title} ({e.source.lang && `${e.source.lang}, `}새 창)</span></a></p>
+          </>
+        )}
       </div>
     </li>
   ))}

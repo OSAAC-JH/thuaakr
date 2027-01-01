@@ -16,4 +16,5 @@ const { title, parent } = Astro.props;
   .lead { max-width: var(--width-text); }
   .parent a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #fff; }
   .intro :focus-visible { outline-color: #fff; }
+  @media (width < 48rem) { .intro { padding-block: var(--space-4); } }
 </style>

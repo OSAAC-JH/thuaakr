@@ -5,6 +5,8 @@ import PageIntro from '../../components/PageIntro.astro';
 import { board, contact, greeting, history, officers, officersAsOf, president, secretariat, sections } from '../../data/about';
 
 const pending = '준비 중';
+// 담당 업무가 하나도 없으면 빈 열을 만들지 않습니다.
+const hasDuty = secretariat.some((m) => m.duty);
 const [advisors, deputies] = [officers.filter((o) => o.advisory), officers.filter((o) => !o.advisory)];
 const branch = [...deputies, { role: '사무국', name: `${secretariat.length}명`, advisory: false }, ...advisors];
 ---
@@ -84,10 +86,10 @@ const branch = [...deputies, { role: '사무국', name: `${secretariat.length}�
         </ul>
         <table>
           <caption>사무국</caption>
-          <thead><tr><th scope="col">이름</th><th scope="col">전공(입학)</th><th scope="col">담당</th></tr></thead>
+          <thead><tr><th scope="col">이름</th><th scope="col">전공(입학)</th>{hasDuty && <th scope="col">담당</th>}</tr></thead>
           <tbody>
             {secretariat.map((m) => (
-              <tr><th scope="row">{m.name}</th><td>{m.major}({m.entered})</td><td>{m.duty}</td></tr>
+              <tr><th scope="row">{m.name}</th><td>{m.major}({m.entered})</td>{hasDuty && <td>{m.duty}</td>}</tr>
             ))}
           </tbody>
         </table>
