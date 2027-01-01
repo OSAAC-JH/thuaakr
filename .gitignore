@@ -9,4 +9,5 @@ desktop.ini
 .astro/
 *.log
 .cache/
+.posts/
 *.local.md

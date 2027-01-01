@@ -3,6 +3,7 @@
  * 이 저장소는 공개되어 있고 지운 글도 기록에 남습니다. 본인(부고는 유족)이 게재에 동의한 내용만 올리고,
  * 개인 연락처, 계좌번호, 생년월일은 넣지 마세요.
  */
+import { readPosts } from './agent-posts';
 import { samples } from './alumni-samples';
 
 export const categories = [
@@ -81,6 +82,8 @@ export const keyInfo = (n: AlumniNews): string[] => {
 const posts: AlumniNews[] = [];
 /** 정식 공개 전에 samples를 뺍니다. */
 const all: AlumniNews[] = [...posts, ...samples];
+// 에이전트 글의 id가 위 글과 겹치면 빌드를 멈추지 않고 그 글만 뺍니다.
+all.push(...readPosts(process.env.POSTS_DIR).filter((n) => !all.some((m) => m.id === n.id)));
 
 for (const [i, n] of all.entries()) {
   // 숫자로만 된 이름은 목록의 쪽 번호와 주소가 겹칩니다.
