@@ -99,7 +99,7 @@
 - 저장소: `OSAAC-JH/thuaakr-posts`(비공개)
 - 읽기·검사: `src/data/agent-posts.ts`. 확인은 `node --test tests/agent-posts.test.ts`
 - 로컬 확인: 환경 변수 `POSTS_DIR`에 게시물 폴더 지정 후 빌드
-- 남은 설정: `thuaakr-posts`에 읽기 전용 배포 키 등록, `thuaakr`의 Actions 비밀값 `POSTS_DEPLOY_KEY`에 개인 키 저장. 등록 전에는 에이전트 글 없이 빌드
+- 배포 키: `thuaakr-posts`의 읽기 전용 키, 개인 키는 `thuaakr`의 Actions 비밀값 `POSTS_DEPLOY_KEY` (2027-01-02 등록). 폐기할 때는 둘 다 삭제
 
 ## 확인하지 않은 항목
 
