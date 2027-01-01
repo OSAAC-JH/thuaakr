@@ -16,6 +16,7 @@
 | [docs/geo.md](docs/geo.md) | AI 검색 노출 방침, 공식 명칭 |
 | [docs/content-db.md](docs/content-db.md) | 콘텐츠 DB 설계 초안. 표 정의는 `db/content.sql` |
 | [docs/api.md](docs/api.md) | AI 비서 연동 API 규칙 초안 (3단계) |
+| [docs/agent-post.md](docs/agent-post.md) | 에이전트 글 등록·검수 게시 설계 초안 |
 | [docs/signup.md](docs/signup.md) | 가입 절차, 중복 가입 방지, 게시 규칙 초안 (3단계) |
 | [docs/member-db.md](docs/member-db.md) | 회원 DB, 암호화, 관리 권한, 파기 설계 초안. 표 정의는 `db/members.sql` |
 | [docs/security.md](docs/security.md) | 보안·개인정보 점검 항목, 호스팅·도메인 검토 |
