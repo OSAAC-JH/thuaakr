@@ -17,5 +17,9 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.8",
     "typescript": "^5"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0"
   }
 }
