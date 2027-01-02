@@ -23,10 +23,6 @@ export interface FeedItem {
   lang?: string;
 }
 
-const inSection = (item: FeedItem, section: (typeof sections)[number]) => item.category in section.groups;
-
-export const sectionOf = (item: FeedItem) => sections.find((s) => inSection(item, s))?.title ?? '모교소식';
-
 export const feed: FeedItem[] = [...(raw as FeedItem[])].sort((a, b) => b.date.localeCompare(a.date));
 
 export const shortcuts = [

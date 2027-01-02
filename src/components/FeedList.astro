@@ -1,16 +1,15 @@
 ---
 import { dot } from '../data/events';
-import { sectionOf, type FeedItem } from '../data/feed';
+import type { FeedItem } from '../data/feed';
 
-/** label: 날짜 옆에 표시할 구분. 목록 전체가 같은 구분이면 'none' */
-interface Props { items: FeedItem[]; label?: 'section' | 'badge' | 'none' }
-const { items, label = 'section' } = Astro.props;
+interface Props { items: FeedItem[] }
+const { items } = Astro.props;
 ---
 <ul>
   {items.map((item) => (
     <li>
       <p class="meta small muted">
-        {label !== 'none' && <span>{label === 'badge' ? item.badge : sectionOf(item)}</span>}
+        <span>{item.badge}</span>
         <time datetime={item.date}>{dot(item.date)}</time>
       </p>
       <div>

@@ -7,7 +7,7 @@ const { items } = Astro.props;
 const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}news/alumni/`;
 ---
 {items.length > 0 ? (
-  <ul>
+  <ul class="gallery">
     {items.map((n) => (
       <li>
         <AlumniThumb item={n} />

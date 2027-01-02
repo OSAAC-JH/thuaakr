@@ -1,0 +1,21 @@
+---
+import { sections } from '../data/feed';
+
+/** current: 분류 slug. 없으면 '전체' */
+const { current } = Astro.props as { current?: string };
+const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}tsinghua/`;
+const tabs = [{ title: '전체', href: root, on: !current }, ...sections.map((s) => ({ title: s.title, href: `${root}${s.slug}/`, on: s.slug === current }))];
+---
+<nav aria-label="모교소식 분류">
+  <ul>
+    {tabs.map((t) => <li><a href={t.href} aria-current={t.on ? 'page' : undefined}>{t.title}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  nav { margin-bottom: var(--space-4); }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
+  a:hover { color: var(--purple); text-decoration: underline; }
+  a[aria-current] { color: var(--purple); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
+</style>

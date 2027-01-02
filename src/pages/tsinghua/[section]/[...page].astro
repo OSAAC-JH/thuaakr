@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import FeedFoot from '../../../components/FeedFoot.astro';
+import FeedList from '../../../components/FeedList.astro';
+import FeedNav from '../../../components/FeedNav.astro';
+import Pager from '../../../components/Pager.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import { feed, sections, type FeedItem } from '../../../data/feed';
+
+/** 10건씩 나눕니다. 첫 쪽에서는 스크롤하면 다음 쪽을 이어 붙입니다. */
+export const getStaticPaths = (({ paginate }) =>
+  sections.flatMap((s) => paginate(feed.filter((item) => item.category in s.groups), {
+    params: { section: s.slug },
+    props: { current: s },
+    pageSize: 10,
+  }))) satisfies GetStaticPaths;
+
+interface Props { page: Page<FeedItem>; current: (typeof sections)[number] }
+const { page, current } = Astro.props;
+const root = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}tsinghua/`;
+const href = (n: number) => `${root}${current.slug}/${n === 1 ? '' : `${n}/`}`;
+---
+<Base
+  title={`${current.title}${page.currentPage > 1 ? ` ${page.currentPage}쪽` : ''} | 모교소식 | 칭화대학 한국교우회`}
+  description={`${current.lead} 칭화대학 한국교우회가 정리한 제목과 요약, 원문 링크를 제공합니다.`}
+>
+  <PageIntro title={current.title} parent={{ label: '모교소식', href: root }}>{current.lead}</PageIntro>
+
+  <div class="wrap page">
+    <FeedNav current={current.slug} />
+    <h2 class="sr-only">{current.title} 글 목록</h2>
+    <div class="feed">
+      {page.data.length > 0 ? <FeedList items={page.data} /> : <p class="muted">등록된 글이 없습니다.</p>}
+    </div>
+    <Pager current={page.currentPage} last={page.lastPage} href={href} list="main .feed ul" endless={page.currentPage === 1} />
+
+    {current.slug === 'admissions' && (
+      <p class="guide">지원 자격과 절차 전체는 <a href={`${root.replace('tsinghua/', 'guide/study/')}`}>한국인 유학 가이드</a>에서 확인하실 수 있습니다.</p>
+    )}
+    <FeedFoot />
+  </div>
+</Base>
+
+<style>
+  .page { display: grid; padding-block: var(--space-3) var(--space-5); }
+  .feed { margin-bottom: var(--space-3); }
+  .guide { margin-bottom: var(--space-2); }
+  .guide a { display: inline-block; padding-block: 0.5rem; }
+</style>
